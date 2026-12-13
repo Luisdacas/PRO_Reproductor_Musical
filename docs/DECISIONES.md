@@ -1,0 +1,63 @@
+# Registro de decisiones
+
+Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan y no se vuelva a discutir.
+
+- Decisiones de **una persona** (diseño de su escena, opciones elegidas): las anota la IA o el estudiante al decidir.
+- Decisiones que **afectan a los tres**: primero se acuerdan en el grupo de chat; después se anotan aquí.
+- Agregar las nuevas **al final**, con el número siguiente. No borrar decisiones viejas: si cambian, se agrega una
+  nueva que diga "reemplaza a D-00X".
+
+**Formato:**
+
+```
+## D-00X · <título corto>
+- Fecha: AAAA-MM-DD · Quién: <usuario o "grupo"> · Área: <escena o módulo>
+- Decisión: <qué se eligió>
+- Alternativas descartadas: <opciones que no se eligieron>
+- Afecta a: <solo a mí / a todos>
+```
+
+---
+
+## D-001 · Tecnología
+- Fecha: 2026-12-12 · Quién: grupo · Área: todo el proyecto
+- Decisión: C# con WinForms sobre .NET 8 (`net8.0-windows`, `RollForward=LatestMajor`), Visual Studio, NAudio para audio y FFT.
+  Todo el dibujo se hace en un framebuffer propio (`uint[]`, 960×540); Windows solo muestra la imagen final.
+- Alternativas descartadas: WPF; .NET Framework.
+- Afecta a: todos
+
+## D-002 · Reparto
+- Fecha: 2026-12-12 · Quién: grupo · Área: todo el proyecto
+- Decisión: cada integrante es dueño de una capa del núcleo y de escenas propias. Luisdacas (E1): audio, interfaz,
+  personalización, glow, escenas S1–S3. AjvDani (E2): rasterización y recorte, escenas S4–S5. PauloRamos24 (E3):
+  geometría, curvas y 3D, escenas S6–S7. Se trabaja en paralelo entre personas y en orden dentro de cada lista de tareas.
+- Alternativas descartadas: cada uno solo hace animaciones; trabajo por turnos.
+- Afecta a: todos
+
+## D-003 · Escenas mínimas y diseño
+- Fecha: 2026-12-12 · Quién: grupo · Área: escenas
+- Decisión: 7 escenas obligatorias (PLAN §4.1) que cubren todos los requisitos. Cómo se ve cada una lo decide su dueño
+  con la IA (2–3 opciones, el estudiante elige, se anota aquí). Los videos de referencia son solo inspiración.
+- Alternativas descartadas: escenas totalmente libres.
+- Afecta a: todos
+
+## D-004 · Efecto de brillo (glow)
+- Fecha: 2026-12-12 · Quién: grupo · Área: Render
+- Decisión: sí habrá glow, como post-proceso propio que se puede activar y desactivar. Lo implementa E1.
+- Alternativas descartadas: sin glow.
+- Afecta a: todos
+
+## D-005 · Mejoras solo con el proyecto terminado
+- Fecha: 2026-12-12 · Quién: grupo · Área: todo el proyecto
+- Decisión: las mejoras solo se permiten cuando se cumple la lista de "terminado y funcional" (PLAN §8.1) y existe el tag
+  `v1.0-entregable`. Reglas de PLAN §8.2. Congelamiento de código: martes 15, 20:00.
+- Afecta a: todos
+
+## D-006 · Decisiones compartidas
+- Fecha: 2026-12-12 · Quién: grupo · Área: organización
+- Decisión: si algo afecta a los tres, primero se decide en el grupo de chat y luego se anota aquí.
+- Afecta a: todos
+
+---
+
+<!-- Nuevas decisiones debajo de esta línea -->

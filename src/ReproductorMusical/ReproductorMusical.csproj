@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Permite ejecutar con .NET 8, 9 o 10, según lo que tenga instalado cada integrante. -->
+    <RollForward>LatestMajor</RollForward>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Solo para copiar el framebuffer al Bitmap de forma rápida (FrameBuffer.CopyTo). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>ReproductorMusical</RootNamespace>
+    <AssemblyTitle>Reproductor Musical — Computación Gráfica</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Permitido por los lineamientos: reproducción, decodificación y FFT. -->
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+</Project>

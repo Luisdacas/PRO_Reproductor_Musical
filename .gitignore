@@ -1,0 +1,35 @@
+# Compilación
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.user
+*.suo
+
+# Visual Studio
+.vs/
+*.rsuser
+*.userprefs
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# NuGet
+*.nupkg
+packages/
+
+# Configuración local de herramientas de IA (cada uno la suya)
+.claude/settings.local.json
+.opencode/
+
+# Archivos de audio de prueba (no subir música al repositorio)
+*.mp3
+*.wav
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store
