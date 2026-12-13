@@ -29,7 +29,7 @@ abrirla **en la carpeta del repositorio**.
 | **Claude Code** (app de escritorio, pestaña *Code*) | Elegir la carpeta del repositorio como carpeta de trabajo | Sí (`CLAUDE.md` → `AGENTS.md`) |
 | **Claude Code** (terminal) | En la carpeta del repositorio: `claude` | Sí |
 | **OpenCode** | En la carpeta del repositorio: `opencode` | Sí (`AGENTS.md`) |
-| **ChatGPT / Gemini web u otra** | Adjunta `AGENTS.md`, `docs/PLAN.md`, tu `docs/tareas/<usuario>.md` y `docs/DECISIONES.md` al empezar | No: hay que adjuntarlos |
+| **ChatGPT / Gemini web u otra** | Adjunta `AGENTS.md`, `docs/PLAN.md`, tu `docs/tareas/<tu usuario de GitHub>.md` y `docs/DECISIONES.md` al empezar | No: hay que adjuntarlos |
 
 > ⚠️ **No ejecutes `/init`** ni en Claude Code ni en OpenCode: reescribe `AGENTS.md`/`CLAUDE.md` y se pierden las reglas del equipo.
 
