@@ -21,9 +21,9 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
 
 ## Núcleo
 
-- [ ] **0. Subir el esqueleto a GitHub** y avisar al grupo para que clonen.
+- [x] **0. Subir el esqueleto a GitHub** y avisar al grupo para que clonen.
 
-- [ ] **1. Líneas: DDA y Bresenham** (`Render/Raster/LineDDA.cs`, `Render/Raster/LineBresenham.cs`, `Canvas.DrawLine`, `Canvas.DrawPolyline`)
+- [x] **1. Líneas: DDA y Bresenham** (`Render/Raster/LineDDA.cs`, `Render/Raster/LineBresenham.cs`, `Canvas.DrawLine`, `Canvas.DrawPolyline`)
   Ambos algoritmos para todas las direcciones y pendientes; `Canvas.LineMode` elige cuál se usa; `Canvas.Additive` elige
   `AddPixel` o `SetPixel`.
   *Hecho cuando:* una escena de prueba dibuja líneas en todas las direcciones con ambos algoritmos, sin huecos. **→ PR urgente.**

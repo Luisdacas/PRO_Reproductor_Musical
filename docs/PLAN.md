@@ -264,8 +264,8 @@ Esta tabla es la que garantiza que **no falte nada**. Marcar ✅ cuando esté he
 | FFT y bandas de frecuencia | `Audio/AudioAnalyzer.cs` | E1 | S2, S7 | ⬜ |
 | Forma de onda | `Scenes/WaveformScene.cs` | E1 | S1 | ⬜ |
 | Barras de espectro | `Scenes/SpectrumScene.cs` | E1 | S2 | ⬜ |
-| DDA | `Render/Raster/LineDDA.cs` | E2 | Selector DDA/Bresenham (todas las líneas) | ⬜ |
-| Bresenham | `Render/Raster/LineBresenham.cs` | E2 | Selector DDA/Bresenham | ⬜ |
+| DDA | `Render/Raster/LineDDA.cs` | E2 | Selector DDA/Bresenham (todas las líneas) | ✅ |
+| Bresenham | `Render/Raster/LineBresenham.cs` | E2 | Selector DDA/Bresenham | ✅ |
 | Círculo punto medio | `Render/Raster/CircleMidpoint.cs` | E2 | S3 | ⬜ |
 | Elipse punto medio | `Render/Raster/EllipseMidpoint.cs` | E2 | S3 | ⬜ |
 | Flood Fill | `Render/Raster/FloodFill.cs` | E2 | S2, S5 | ⬜ |
