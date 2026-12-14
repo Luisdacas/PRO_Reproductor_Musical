@@ -52,9 +52,9 @@ public sealed class Canvas
 
     /// <summary>Línea recortada con Cohen-Sutherland y rasterizada con DDA o Bresenham.</summary>
     /// <remarks>
-    /// Pasos: 1) recortar el segmento contra <see cref="Clip"/> (tarea 4, Cohen-Sutherland); 2) redondear los
-    /// extremos a píxeles enteros; 3) rasterizar con el algoritmo elegido en <see cref="LineMode"/>.
-    /// Mientras no exista el recorte, <see cref="Plot"/> descarta los píxeles que caen fuera de Clip.
+    /// Pasos: 1) recortar el segmento contra <see cref="Clip"/> con Cohen-Sutherland (si no queda nada visible, no se
+    /// dibuja); 2) redondear los extremos a píxeles enteros; 3) rasterizar con el algoritmo elegido en <see cref="LineMode"/>.
+    /// Gracias al recorte, una línea que sale mucho de la pantalla no recorre píxeles invisibles.
     /// </remarks>
     public void DrawLine(Vec2 a, Vec2 b, uint color)
     {
@@ -63,7 +63,11 @@ public sealed class Canvas
 
         _currentColor = color;
 
-        // TODO(E2 · tarea 4): recortar el segmento con CohenSutherland.Clip(...) contra Clip; si queda fuera, salir.
+        // Recortar el segmento contra el área visible (Cohen-Sutherland); si queda totalmente fuera, salir.
+        float ax = a.X, ay = a.Y, bx = b.X, by = b.Y;
+        if (!CohenSutherland.Clip(ref ax, ref ay, ref bx, ref by, Clip)) return;
+        a = new Vec2(ax, ay);
+        b = new Vec2(bx, by);
 
         // Redondear los extremos al píxel más cercano.
         int x0 = (int)MathF.Floor(a.X + 0.5f);
@@ -132,6 +136,33 @@ public sealed class Canvas
     /// <summary>Dibuja el borde del área de recorte (modo demo).</summary>
     public void DrawClipBorder(uint color)
     {
-        // TODO(E2): cuatro líneas sobre el borde de Clip (sin recortarlas a sí mismas).
+        // El borde se dibuja en la primera y la última fila/columna de píxeles que están DENTRO de Clip,
+        // así que no hace falta recortarlo (y no se recorta a sí mismo aunque Clip tenga decimales).
+        int left = (int)MathF.Ceiling(Clip.XMin);
+        int top = (int)MathF.Ceiling(Clip.YMin);
+        int right = (int)MathF.Floor(Clip.XMax);
+        int bottom = (int)MathF.Floor(Clip.YMax);
+        if (left > right || top > bottom) return;   // área vacía
+
+        _currentColor = color;
+
+        // Arriba y abajo de esquina a esquina; los lados sin las esquinas, para no pintarlas dos veces
+        // (en modo aditivo se verían más brillantes).
+        RasterLine(left, top, right, top);
+        if (bottom > top) RasterLine(left, bottom, right, bottom);
+        if (bottom - top >= 2)
+        {
+            RasterLine(left, top + 1, left, bottom - 1);
+            if (right > left) RasterLine(right, top + 1, right, bottom - 1);
+        }
+    }
+
+    /// <summary>Rasteriza un segmento entre píxeles enteros con el algoritmo de <see cref="LineMode"/> (sin recortar).</summary>
+    private void RasterLine(int x0, int y0, int x1, int y1)
+    {
+        if (LineMode == LineAlgorithm.DDA)
+            LineDDA.Draw(x0, y0, x1, y1, _plot);
+        else
+            LineBresenham.Draw(x0, y0, x1, y1, _plot);
     }
 }

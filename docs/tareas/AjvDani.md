@@ -36,7 +36,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
   Simetría de 8 octantes (círculo) y de 4 cuadrantes con 2 regiones (elipse).
   *Hecho cuando:* se dibujan círculos y elipses de varios tamaños, sin huecos.
 
-- [ ] **4. Área de recorte y Cohen-Sutherland** (`Render/Clipping/ClipRect.cs`, `Render/Clipping/CohenSutherland.cs`, `Canvas.DrawClipBorder`)
+- [x] **4. Área de recorte y Cohen-Sutherland** (`Render/Clipping/ClipRect.cs`, `Render/Clipping/CohenSutherland.cs`, `Canvas.DrawClipBorder`)
   `DrawLine` primero recorta con Cohen-Sutherland (códigos de región de 4 bits) contra `Canvas.Clip` y luego rasteriza.
   *Hecho cuando:* al achicar el área de recorte, las líneas se cortan exactamente en el borde.
 
