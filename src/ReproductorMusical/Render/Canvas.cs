@@ -16,7 +16,7 @@ public enum LineAlgorithm
 /// Las escenas nunca escriben píxeles directamente: siempre pasan por aquí.
 /// </summary>
 /// <remarks>
-/// TODO(E2 · AjvDani): ya funcionan DrawLine, DrawPolyline, DrawCircle, DrawEllipse, FillPolygon y FillCircle; el resto de métodos todavía son stubs que no dibujan nada.
+/// Todos los métodos de dibujo están implementados con nuestros algoritmos (tareas 1 a 6 de E2).
 /// Idea general: cada algoritmo de <c>Render/Raster</c> recibe una función <c>plot(x, y)</c>; el Canvas le pasa
 /// <see cref="Plot"/>, que escribe en el FrameBuffer con SetPixel o AddPixel según <see cref="Additive"/>.
 /// </remarks>
@@ -32,6 +32,10 @@ public sealed class Canvas
     private int[] _polyX = new int[16];   // vértices redondeados del polígono que se está rellenando
     private int[] _polyY = new int[16];
     private float[] _crossings = new float[16];   // cruces de una fila con los lados del polígono
+
+    // Recorte de polígonos (Sutherland-Hodgman): el rectángulo de Clip como polígono y el resultado del recorte.
+    private readonly List<Vec2> _clipPolygon = new(4);
+    private readonly List<Vec2> _clipped = new();
 
     public FrameBuffer Buffer { get; }
 
@@ -119,28 +123,42 @@ public sealed class Canvas
     }
 
     /// <summary>Contorno de polígono recortado con Sutherland-Hodgman.</summary>
+    /// <remarks>
+    /// Pasos: 1) recortar el polígono contra el rectángulo de <see cref="Clip"/> con Sutherland-Hodgman;
+    /// 2) dibujar el polígono recortado cerrado, con líneas (DDA o Bresenham). Donde el polígono salía del área,
+    /// el resultado tiene una arista nueva sobre el borde del área: así se ve "cortado".
+    /// </remarks>
     public void DrawPolygon(IReadOnlyList<Vec2> points, uint color)
     {
-        // TODO(E2): recortar con SutherlandHodgman contra el rectángulo de Clip y dibujar el resultado cerrado.
+        if (!AllFinite(points)) return;
+        if (!BuildClipPolygon()) return;   // área de recorte vacía
+
+        SutherlandHodgman.Clip(points, _clipPolygon, _clipped);
+        DrawPolyline(_clipped, color, closed: true);
     }
 
-    /// <summary>Polígono relleno: contorno en una máscara + Flood Fill desde un punto interior.</summary>
+    /// <summary>Polígono relleno: recorte con Sutherland-Hodgman, contorno en una máscara + Flood Fill desde puntos interiores.</summary>
     /// <remarks>
-    /// Pasos: 1) redondear los vértices a píxeles; 2) dibujar el contorno (líneas entre vértices seguidos y del
-    /// último al primero) en la máscara; 3) buscar semillas dentro del polígono y rellenar desde cada una con
-    /// <see cref="FloodFill.Fill"/>; 4) pintar en el FrameBuffer el borde y lo rellenado, y limpiar la máscara.
+    /// Pasos: 1) recortar el polígono contra el rectángulo de <see cref="Clip"/> con Sutherland-Hodgman;
+    /// 2) redondear los vértices a píxeles; 3) dibujar el contorno (líneas entre vértices seguidos y del
+    /// último al primero) en la máscara; 4) buscar semillas dentro del polígono y rellenar desde cada una con
+    /// <see cref="FloodFill.Fill"/>; 5) pintar en el FrameBuffer el borde y lo rellenado, y limpiar la máscara.
     /// Funciona con polígonos convexos y cóncavos. Si el contorno parte el interior en varias zonas (por ejemplo,
     /// una punta muy angosta cuyos lados se tocan), cada zona recibe su propia semilla.
     /// </remarks>
     public void FillPolygon(IReadOnlyList<Vec2> points, uint color)
     {
-        // TODO(E2 · tarea 6): recortar primero el polígono contra Clip con Sutherland-Hodgman.
-        int count = points.Count;
-        if (count == 0) return;
-        for (int i = 0; i < count; i++)
-            if (!float.IsFinite(points[i].X) || !float.IsFinite(points[i].Y)) return;
+        if (!AllFinite(points)) return;
 
-        // 1) Vértices redondeados (en arreglos reutilizados) y rectángulo que encierra al polígono.
+        // 1) Recortar con Sutherland-Hodgman. Desde aquí se trabaja con el polígono recortado, que ya está
+        //    dentro del área visible: el relleno no puede salirse y no se recorren píxeles invisibles.
+        if (!BuildClipPolygon()) return;   // área de recorte vacía
+        SutherlandHodgman.Clip(points, _clipPolygon, _clipped);
+        points = _clipped;
+        int count = points.Count;
+        if (count == 0) return;   // el polígono estaba totalmente fuera
+
+        // 2) Vértices redondeados (en arreglos reutilizados) y rectángulo que encierra al polígono.
         if (_polyX.Length < count)
         {
             _polyX = new int[count * 2];
@@ -159,20 +177,48 @@ public sealed class Canvas
             if (y < minY) minY = y;
             if (y > maxY) maxY = y;
         }
-        if (!ClampToScreen(ref minX, ref minY, ref maxX, ref maxY)) return;   // totalmente fuera de la pantalla
+        if (!ClampToScreen(ref minX, ref minY, ref maxX, ref maxY)) return;   // por seguridad (tras el recorte siempre queda dentro)
 
-        // 2) Contorno en la máscara.
+        // 3) Contorno en la máscara.
         for (int i = 0; i < count; i++)
         {
             int j = (i + 1) % count;
             MaskLine(_polyX[i], _polyY[i], _polyX[j], _polyY[j]);
         }
 
-        // 3) Semillas interiores y relleno.
+        // 4) Semillas interiores y relleno.
         FillPolygonRegions(count, minX, minY, maxX, maxY);
 
-        // 4) Pintar y limpiar.
+        // 5) Pintar y limpiar.
         PaintMask(minX, minY, maxX, maxY, color);
+    }
+
+    /// <summary>true si todos los puntos son números válidos (ni NaN ni infinito).</summary>
+    private static bool AllFinite(IReadOnlyList<Vec2> points)
+    {
+        for (int i = 0; i < points.Count; i++)
+            if (!float.IsFinite(points[i].X) || !float.IsFinite(points[i].Y)) return false;
+        return true;
+    }
+
+    /// <summary>
+    /// Arma en <c>_clipPolygon</c> el rectángulo de recorte para Sutherland-Hodgman. Devuelve false si el área está vacía.
+    /// </summary>
+    /// <remarks>
+    /// Se usan los mismos píxeles que <see cref="DrawClipBorder"/> (la primera y la última fila/columna que están
+    /// DENTRO de <see cref="Clip"/>, y nunca fuera de la pantalla). Así los vértices que el recorte pone sobre el
+    /// borde caen en píxeles enteros visibles, y el corte coincide con el borde dibujado.
+    /// </remarks>
+    private bool BuildClipPolygon()
+    {
+        float left = MathF.Max(MathF.Ceiling(Clip.XMin), 0f);
+        float top = MathF.Max(MathF.Ceiling(Clip.YMin), 0f);
+        float right = MathF.Min(MathF.Floor(Clip.XMax), Buffer.Width - 1);
+        float bottom = MathF.Min(MathF.Floor(Clip.YMax), Buffer.Height - 1);
+        if (left > right || top > bottom) return false;
+
+        new ClipRect(left, top, right, bottom).ToPolygon(_clipPolygon);
+        return true;
     }
 
     /// <summary>Circunferencia por el algoritmo del punto medio.</summary>
