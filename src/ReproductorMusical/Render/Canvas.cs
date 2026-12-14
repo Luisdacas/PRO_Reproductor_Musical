@@ -16,7 +16,7 @@ public enum LineAlgorithm
 /// Las escenas nunca escriben píxeles directamente: siempre pasan por aquí.
 /// </summary>
 /// <remarks>
-/// TODO(E2 · AjvDani): implementar los métodos. Hoy son stubs que no dibujan nada.
+/// TODO(E2 · AjvDani): ya funcionan DrawLine y DrawPolyline; el resto de métodos todavía son stubs que no dibujan nada.
 /// Idea general: cada algoritmo de <c>Render/Raster</c> recibe una función <c>plot(x, y)</c>; el Canvas le pasa
 /// <see cref="Plot"/>, que escribe en el FrameBuffer con SetPixel o AddPixel según <see cref="Additive"/>.
 /// </remarks>
@@ -51,17 +51,50 @@ public sealed class Canvas
     }
 
     /// <summary>Línea recortada con Cohen-Sutherland y rasterizada con DDA o Bresenham.</summary>
+    /// <remarks>
+    /// Pasos: 1) recortar el segmento contra <see cref="Clip"/> (tarea 4, Cohen-Sutherland); 2) redondear los
+    /// extremos a píxeles enteros; 3) rasterizar con el algoritmo elegido en <see cref="LineMode"/>.
+    /// Mientras no exista el recorte, <see cref="Plot"/> descarta los píxeles que caen fuera de Clip.
+    /// </remarks>
     public void DrawLine(Vec2 a, Vec2 b, uint color)
     {
+        // Puntos inválidos (NaN o infinito) no se pueden convertir a píxeles: no se dibuja nada.
+        if (!float.IsFinite(a.X) || !float.IsFinite(a.Y) || !float.IsFinite(b.X) || !float.IsFinite(b.Y)) return;
+
         _currentColor = color;
-        // TODO(E2):
-        // 1. Recortar el segmento con CohenSutherland.Clip(...) contra Clip; si queda fuera, salir.
-        // 2. Según LineMode, llamar a LineDDA.Draw(...) o LineBresenham.Draw(...) pasando _plot.
+
+        // TODO(E2 · tarea 4): recortar el segmento con CohenSutherland.Clip(...) contra Clip; si queda fuera, salir.
+
+        // Redondear los extremos al píxel más cercano.
+        int x0 = (int)MathF.Floor(a.X + 0.5f);
+        int y0 = (int)MathF.Floor(a.Y + 0.5f);
+        int x1 = (int)MathF.Floor(b.X + 0.5f);
+        int y1 = (int)MathF.Floor(b.Y + 0.5f);
+
+        // Rasterizar con el algoritmo elegido en la interfaz.
+        if (LineMode == LineAlgorithm.DDA)
+            LineDDA.Draw(x0, y0, x1, y1, _plot);
+        else
+            LineBresenham.Draw(x0, y0, x1, y1, _plot);
     }
 
+    /// <summary>Une con líneas cada punto con el siguiente; si <paramref name="closed"/> es true, también el último con el primero.</summary>
     public void DrawPolyline(IReadOnlyList<Vec2> points, uint color, bool closed = false)
     {
-        // TODO(E2): DrawLine entre cada par de puntos consecutivos (y del último al primero si closed).
+        int count = points.Count;
+        if (count == 0) return;
+        if (count == 1)
+        {
+            DrawLine(points[0], points[0], color);   // un solo punto
+            return;
+        }
+
+        for (int i = 0; i < count - 1; i++)
+            DrawLine(points[i], points[i + 1], color);
+
+        // Cerrar la figura (con 2 puntos no hace falta: sería la misma línea repetida).
+        if (closed && count > 2)
+            DrawLine(points[count - 1], points[0], color);
     }
 
     /// <summary>Contorno de polígono recortado con Sutherland-Hodgman.</summary>
