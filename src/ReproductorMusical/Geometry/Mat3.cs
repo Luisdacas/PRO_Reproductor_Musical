@@ -1,19 +1,11 @@
+using System;
+
 namespace ReproductorMusical.Geometry;
 
 /// <summary>
 /// Matriz homogénea 3×3 para transformaciones 2D (traslación, escala, rotación y su composición).
 /// Un punto (x, y) se trata como el vector columna [x, y, 1].
 /// </summary>
-/// <remarks>
-/// TODO(E3 · PauloRamos24): implementar. Hoy es un stub: todas las fábricas devuelven la identidad y Transform no mueve el punto.
-/// Pasos:
-///  1. Guardar los 9 valores (M00..M22).
-///  2. Translation: [1 0 tx; 0 1 ty; 0 0 1].  Scale: [sx 0 0; 0 sy 0; 0 0 1].
-///  3. Rotation(θ): [cos −sin 0; sin cos 0; 0 0 1].
-///  4. RotationAround(p, θ) = Translation(p) · Rotation(θ) · Translation(−p).
-///  5. operator * = producto de matrices (a · b aplica primero b y luego a).
-///  6. Transform(p) = M · [x, y, 1].
-/// </remarks>
 public readonly struct Mat3
 {
     public readonly float M00, M01, M02;
@@ -31,12 +23,57 @@ public readonly struct Mat3
 
     public static Mat3 Identity => new(1, 0, 0, 0, 1, 0, 0, 0, 1);
 
-    public static Mat3 Translation(float tx, float ty) => Identity;          // TODO(E3)
-    public static Mat3 Scale(float sx, float sy) => Identity;                // TODO(E3)
-    public static Mat3 Rotation(float radians) => Identity;                  // TODO(E3)
-    public static Mat3 RotationAround(Vec2 pivot, float radians) => Identity; // TODO(E3)
+    public static Mat3 Translation(float tx, float ty) => new(
+        1, 0, tx,
+        0, 1, ty,
+        0, 0, 1
+    );
 
-    public static Mat3 operator *(Mat3 a, Mat3 b) => a;                      // TODO(E3): producto de matrices
+    public static Mat3 Scale(float sx, float sy) => new(
+        sx, 0,  0,
+        0,  sy, 0,
+        0,  0,  1
+    );
 
-    public Vec2 Transform(Vec2 p) => p;                                      // TODO(E3): M · [x, y, 1]
+    public static Mat3 Rotation(float radians)
+    {
+        float c = (float)Math.Cos(radians);
+        float s = (float)Math.Sin(radians);
+        return new(
+             c, -s, 0,
+             s,  c, 0,
+             0,  0, 1
+        );
+    }
+
+    public static Mat3 RotationAround(Vec2 pivot, float radians) =>
+        Translation(pivot.X, pivot.Y) * Rotation(radians) * Translation(-pivot.X, -pivot.Y);
+
+    public static Mat3 operator *(Mat3 a, Mat3 b) => new(
+        a.M00 * b.M00 + a.M01 * b.M10 + a.M02 * b.M20,
+        a.M00 * b.M01 + a.M01 * b.M11 + a.M02 * b.M21,
+        a.M00 * b.M02 + a.M01 * b.M12 + a.M02 * b.M22,
+
+        a.M10 * b.M00 + a.M11 * b.M10 + a.M12 * b.M20,
+        a.M10 * b.M01 + a.M11 * b.M11 + a.M12 * b.M21,
+        a.M10 * b.M02 + a.M11 * b.M12 + a.M12 * b.M22,
+
+        a.M20 * b.M00 + a.M21 * b.M10 + a.M22 * b.M20,
+        a.M20 * b.M01 + a.M21 * b.M11 + a.M22 * b.M21,
+        a.M20 * b.M02 + a.M21 * b.M12 + a.M22 * b.M22
+    );
+
+    public Vec2 Transform(Vec2 p)
+    {
+        float x = M00 * p.X + M01 * p.Y + M02;
+        float y = M10 * p.X + M11 * p.Y + M12;
+        float w = M20 * p.X + M21 * p.Y + M22;
+        if (Math.Abs(w) > 1e-5f && Math.Abs(w - 1f) > 1e-5f)
+        {
+            x /= w;
+            y /= w;
+        }
+        return new Vec2(x, y);
+    }
 }
+
