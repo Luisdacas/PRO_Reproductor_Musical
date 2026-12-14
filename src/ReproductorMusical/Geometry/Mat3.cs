@@ -1,10 +1,15 @@
-using System;
-
 namespace ReproductorMusical.Geometry;
 
 /// <summary>
-/// Matriz homogénea 3×3 para transformaciones 2D (traslación, escala, rotación y su composición).
-/// Un punto (x, y) se trata como el vector columna [x, y, 1].
+/// Matriz homogénea 3×3 para transformaciones afines 2D.
+/// - Qué hace: representa transformaciones geométricas bidimensionales (traslación, escala, rotación) 
+///   usando coordenadas homogéneas [x, y, 1].
+/// - Translation(tx, ty): desplaza un punto en los ejes X e Y.
+/// - Scale(sx, sy): escala el tamaño de un punto o figura multiplicando por factores sx y sy.
+/// - Rotation(radians): rota un punto alrededor del origen un ángulo en radianes.
+/// - RotationAround(pivot, radians): rota alrededor de un pivote arbitrario combinando traslación al origen, rotación y traslación inversa.
+/// - Composición (operator *): al multiplicar a * b, la transformación b se aplica primero y luego a.
+/// - Escenas donde se usa: S3 (Shapes), S4 (Líneas y recorte), S5 (Polígonos y relleno) y S6 (Curvas).
 /// </summary>
 public readonly struct Mat3
 {
@@ -37,8 +42,8 @@ public readonly struct Mat3
 
     public static Mat3 Rotation(float radians)
     {
-        float c = (float)Math.Cos(radians);
-        float s = (float)Math.Sin(radians);
+        float c = MathF.Cos(radians);
+        float s = MathF.Sin(radians);
         return new(
              c, -s, 0,
              s,  c, 0,
@@ -67,13 +72,6 @@ public readonly struct Mat3
     {
         float x = M00 * p.X + M01 * p.Y + M02;
         float y = M10 * p.X + M11 * p.Y + M12;
-        float w = M20 * p.X + M21 * p.Y + M22;
-        if (Math.Abs(w) > 1e-5f && Math.Abs(w - 1f) > 1e-5f)
-        {
-            x /= w;
-            y /= w;
-        }
         return new Vec2(x, y);
     }
 }
-
