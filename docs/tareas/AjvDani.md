@@ -45,7 +45,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
   desde una semilla interior y se pintan en el framebuffer los píxeles rellenados.
   *Hecho cuando:* polígonos y círculos se rellenan sin desbordarse ni colgar la app.
 
-- [ ] **6. Sutherland-Hodgman** (`Render/Clipping/SutherlandHodgman.cs`, `Canvas.DrawPolygon`, `Canvas.FillPolygon`)
+- [x] **6. Sutherland-Hodgman** (`Render/Clipping/SutherlandHodgman.cs`, `Canvas.DrawPolygon`, `Canvas.FillPolygon`)
   Recorta un polígono contra cada borde de un polígono **convexo** de recorte (el rectángulo del área visible u otro).
   *Hecho cuando:* un polígono que sale del área se ve cortado y su relleno no se sale.
 
