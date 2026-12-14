@@ -32,7 +32,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
   `FromRgb`, `Lerp` (mezclar dos colores), `Scale` (subir o bajar brillo), `FromHsv`.
   *Hecho cuando:* las escenas pueden mezclar y oscurecer colores.
 
-- [ ] **3. Círculo y elipse por punto medio** (`Render/Raster/CircleMidpoint.cs`, `Render/Raster/EllipseMidpoint.cs`, `Canvas.DrawCircle`, `Canvas.DrawEllipse`)
+- [x] **3. Círculo y elipse por punto medio** (`Render/Raster/CircleMidpoint.cs`, `Render/Raster/EllipseMidpoint.cs`, `Canvas.DrawCircle`, `Canvas.DrawEllipse`)
   Simetría de 8 octantes (círculo) y de 4 cuadrantes con 2 regiones (elipse).
   *Hecho cuando:* se dibujan círculos y elipses de varios tamaños, sin huecos.
 

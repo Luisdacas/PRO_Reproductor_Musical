@@ -16,7 +16,7 @@ public enum LineAlgorithm
 /// Las escenas nunca escriben píxeles directamente: siempre pasan por aquí.
 /// </summary>
 /// <remarks>
-/// TODO(E2 · AjvDani): ya funcionan DrawLine y DrawPolyline; el resto de métodos todavía son stubs que no dibujan nada.
+/// TODO(E2 · AjvDani): ya funcionan DrawLine, DrawPolyline, DrawCircle y DrawEllipse; el resto de métodos todavía son stubs que no dibujan nada.
 /// Idea general: cada algoritmo de <c>Render/Raster</c> recibe una función <c>plot(x, y)</c>; el Canvas le pasa
 /// <see cref="Plot"/>, que escribe en el FrameBuffer con SetPixel o AddPixel según <see cref="Additive"/>.
 /// </remarks>
@@ -66,10 +66,10 @@ public sealed class Canvas
         // TODO(E2 · tarea 4): recortar el segmento con CohenSutherland.Clip(...) contra Clip; si queda fuera, salir.
 
         // Redondear los extremos al píxel más cercano.
-        int x0 = (int)MathF.Floor(a.X + 0.5f);
-        int y0 = (int)MathF.Floor(a.Y + 0.5f);
-        int x1 = (int)MathF.Floor(b.X + 0.5f);
-        int y1 = (int)MathF.Floor(b.Y + 0.5f);
+        int x0 = RoundToPixel(a.X);
+        int y0 = RoundToPixel(a.Y);
+        int x1 = RoundToPixel(b.X);
+        int y1 = RoundToPixel(b.Y);
 
         // Rasterizar con el algoritmo elegido en la interfaz.
         if (LineMode == LineAlgorithm.DDA)
@@ -111,10 +111,13 @@ public sealed class Canvas
     }
 
     /// <summary>Circunferencia por el algoritmo del punto medio.</summary>
+    /// <remarks>Redondea el centro y el radio a píxeles enteros. Radio negativo o valores inválidos: no dibuja nada.</remarks>
     public void DrawCircle(Vec2 center, float radius, uint color)
     {
+        if (!float.IsFinite(center.X) || !float.IsFinite(center.Y) || !float.IsFinite(radius) || radius < 0f) return;
+
         _currentColor = color;
-        // TODO(E2): CircleMidpoint.Draw(..., _plot);
+        CircleMidpoint.Draw(RoundToPixel(center.X), RoundToPixel(center.Y), RoundToPixel(radius), _plot);
     }
 
     public void FillCircle(Vec2 center, float radius, uint color)
@@ -123,11 +126,18 @@ public sealed class Canvas
     }
 
     /// <summary>Elipse con ejes alineados por el algoritmo del punto medio.</summary>
+    /// <remarks>Redondea el centro y los radios a píxeles enteros. Radios negativos o valores inválidos: no dibuja nada.</remarks>
     public void DrawEllipse(Vec2 center, float rx, float ry, uint color)
     {
+        if (!float.IsFinite(center.X) || !float.IsFinite(center.Y) || !float.IsFinite(rx) || !float.IsFinite(ry)) return;
+        if (rx < 0f || ry < 0f) return;
+
         _currentColor = color;
-        // TODO(E2): EllipseMidpoint.Draw(..., _plot);
+        EllipseMidpoint.Draw(RoundToPixel(center.X), RoundToPixel(center.Y), RoundToPixel(rx), RoundToPixel(ry), _plot);
     }
+
+    /// <summary>Redondea una coordenada al píxel más cercano (floor(v + 0.5)).</summary>
+    private static int RoundToPixel(float value) => (int)MathF.Floor(value + 0.5f);
 
     /// <summary>Dibuja el borde del área de recorte (modo demo).</summary>
     public void DrawClipBorder(uint color)
