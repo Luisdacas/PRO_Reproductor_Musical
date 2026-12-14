@@ -266,9 +266,9 @@ Esta tabla es la que garantiza que **no falte nada**. Marcar ✅ cuando esté he
 | Barras de espectro | `Scenes/SpectrumScene.cs` | E1 | S2 | ⬜ |
 | DDA | `Render/Raster/LineDDA.cs` | E2 | Selector DDA/Bresenham (todas las líneas) | ✅ |
 | Bresenham | `Render/Raster/LineBresenham.cs` | E2 | Selector DDA/Bresenham | ✅ |
-| Círculo punto medio | `Render/Raster/CircleMidpoint.cs` | E2 | S3 | ⬜ |
-| Elipse punto medio | `Render/Raster/EllipseMidpoint.cs` | E2 | S3 | ⬜ |
-| Flood Fill | `Render/Raster/FloodFill.cs` | E2 | S2, S5 | ⬜ |
+| Círculo punto medio | `Render/Raster/CircleMidpoint.cs` | E2 | S3 | ✅ |
+| Elipse punto medio | `Render/Raster/EllipseMidpoint.cs` | E2 | S3 | ✅ |
+| Flood Fill | `Render/Raster/FloodFill.cs` | E2 | S2, S5 | ✅ |
 | Cohen-Sutherland | `Render/Clipping/CohenSutherland.cs` | E2 | S4 | ✅ |
 | Sutherland-Hodgman | `Render/Clipping/SutherlandHodgman.cs` | E2 | S5 (y S6 si se usa en el caleidoscopio) | ⬜ |
 | Círculos, elipses, líneas y polígonos sincronizados | Escenas S3, S4, S5 | E1/E2 | S3, S4, S5 | ⬜ |

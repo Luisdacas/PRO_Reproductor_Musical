@@ -28,11 +28,11 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
   `AddPixel` o `SetPixel`.
   *Hecho cuando:* una escena de prueba dibuja líneas en todas las direcciones con ambos algoritmos, sin huecos. **→ PR urgente.**
 
-- [ ] **2. Colores** (`Render/ColorUtil.cs`)
+- [x] **2. Colores** (`Render/ColorUtil.cs`)
   `FromRgb`, `Lerp` (mezclar dos colores), `Scale` (subir o bajar brillo), `FromHsv`.
   *Hecho cuando:* las escenas pueden mezclar y oscurecer colores.
 
-- [ ] **3. Círculo y elipse por punto medio** (`Render/Raster/CircleMidpoint.cs`, `Render/Raster/EllipseMidpoint.cs`, `Canvas.DrawCircle`, `Canvas.DrawEllipse`)
+- [x] **3. Círculo y elipse por punto medio** (`Render/Raster/CircleMidpoint.cs`, `Render/Raster/EllipseMidpoint.cs`, `Canvas.DrawCircle`, `Canvas.DrawEllipse`)
   Simetría de 8 octantes (círculo) y de 4 cuadrantes con 2 regiones (elipse).
   *Hecho cuando:* se dibujan círculos y elipses de varios tamaños, sin huecos.
 
@@ -40,7 +40,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
   `DrawLine` primero recorta con Cohen-Sutherland (códigos de región de 4 bits) contra `Canvas.Clip` y luego rasteriza.
   *Hecho cuando:* al achicar el área de recorte, las líneas se cortan exactamente en el borde.
 
-- [ ] **5. Flood Fill** (`Render/Raster/FloodFill.cs`, `Canvas.FillPolygon`, `Canvas.FillCircle`)
+- [x] **5. Flood Fill** (`Render/Raster/FloodFill.cs`, `Canvas.FillPolygon`, `Canvas.FillCircle`)
   Iterativo con pila explícita y líneas de barrido, sobre una máscara (`byte[]`): se dibuja el contorno en la máscara, se rellena
   desde una semilla interior y se pintan en el framebuffer los píxeles rellenados.
   *Hecho cuando:* polígonos y círculos se rellenan sin desbordarse ni colgar la app.
