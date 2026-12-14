@@ -28,7 +28,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
   `AddPixel` o `SetPixel`.
   *Hecho cuando:* una escena de prueba dibuja líneas en todas las direcciones con ambos algoritmos, sin huecos. **→ PR urgente.**
 
-- [ ] **2. Colores** (`Render/ColorUtil.cs`)
+- [x] **2. Colores** (`Render/ColorUtil.cs`)
   `FromRgb`, `Lerp` (mezclar dos colores), `Scale` (subir o bajar brillo), `FromHsv`.
   *Hecho cuando:* las escenas pueden mezclar y oscurecer colores.
 
