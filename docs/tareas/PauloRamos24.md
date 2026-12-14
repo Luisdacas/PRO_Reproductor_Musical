@@ -20,7 +20,7 @@ existen como stubs: compilan pero devuelven valores vacíos.
 
 ## Núcleo (no necesita dibujar: puedes empezar ya)
 
-- [ ] **1. Transformaciones 2D** (`Geometry/Mat3.cs`)
+- [x] **1. Transformaciones 2D** (`Geometry/Mat3.cs`)
   Matriz homogénea 3×3: `Identity`, `Translation`, `Scale`, `Rotation`, `RotationAround(pivote)`, multiplicación
   (composición) y `Transform(Vec2)`.
   *Hecho cuando:* rotar 90° el punto (1, 0) da (0, 1); componer traslación·rotación da lo esperado. **→ PR pronto.**
