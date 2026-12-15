@@ -61,3 +61,31 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
 ---
 
 <!-- Nuevas decisiones debajo de esta línea -->
+
+## D-007 · Diseño de S1 Forma de onda: onda espejo
+- Fecha: 2026-12-14 · Quién: Luisdacas · Área: S1
+- Decisión: la onda y su reflejo, como alas simétricas. Cada tramo toma color según su amplitud, los graves separan
+  las dos mitades y cada golpe da un destello.
+- Alternativas descartadas: línea láser simple; onda circular.
+- Afecta a: solo a mí
+
+## D-008 · Diseño de S2 Espectro: barras con picos
+- Fecha: 2026-12-14 · Quién: Luisdacas · Área: S2
+- Decisión: 32 barras desde abajo rellenas con Flood Fill, color según la banda, un pico sobre cada barra que se queda
+  un momento y cae despacio, y cada golpe aclara los colores.
+- Alternativas descartadas: barras clásicas sin picos; espectro espejo desde el centro.
+- Afecta a: solo a mí
+
+## D-009 · Paletas de color: juego neón
+- Fecha: 2026-12-14 · Quién: Luisdacas · Área: Theme
+- Decisión: además de "Láser azul", las paletas Cyberpunk, Matrix, Fuego, Atardecer y Arcoíris, con fondo casi negro.
+- Alternativas descartadas: juego "naturaleza" (Océano, Bosque, Aurora, Lava, Atardecer).
+- Afecta a: todos
+
+## D-010 · Diseño de S3 Figuras: burbujas
+- Fecha: 2026-12-14 · Quién: Luisdacas · Área: S3
+- Decisión: círculos y elipses que suben desde abajo balanceándose. Cada golpe crea un grupo, el tamaño y el color
+  salen de una banda de frecuencia, los agudos estiran las elipses y cada golpe aclara los colores.
+- Ajuste tras probarla: menos burbujas en pantalla y reacción más marcada (con cada golpe crecen y aceleran).
+- Alternativas descartadas: latido central con órbitas; rejilla de anillos.
+- Afecta a: solo a mí

@@ -259,11 +259,11 @@ Esta tabla es la que garantiza que **no falte nada**. Marcar ✅ cuando esté he
 
 | Requisito / algoritmo | Archivo(s) | Resp. | Se demuestra en | Estado |
 |---|---|---|---|---|
-| Cargar MP3/WAV, play, pausa, stop, volumen | `Audio/AudioPlayer.cs`, `UI/ControlPanel.cs` | E1 | Barra de controles | ⬜ |
-| Amplitud (RMS) | `Audio/AudioAnalyzer.cs` | E1 | Todas las escenas | ⬜ |
-| FFT y bandas de frecuencia | `Audio/AudioAnalyzer.cs` | E1 | S2, S7 | ⬜ |
-| Forma de onda | `Scenes/WaveformScene.cs` | E1 | S1 | ⬜ |
-| Barras de espectro | `Scenes/SpectrumScene.cs` | E1 | S2 | ⬜ |
+| Cargar MP3/WAV, play, pausa, stop, volumen | `Audio/AudioPlayer.cs`, `UI/ControlPanel.cs` | E1 | Barra de controles | ✅ |
+| Amplitud (RMS) | `Audio/AudioAnalyzer.cs` | E1 | Todas las escenas | ✅ |
+| FFT y bandas de frecuencia | `Audio/AudioAnalyzer.cs` | E1 | S2, S7 | ✅ |
+| Forma de onda | `Scenes/WaveformScene.cs` | E1 | S1 | ✅ |
+| Barras de espectro | `Scenes/SpectrumScene.cs` | E1 | S2 | ✅ |
 | DDA | `Render/Raster/LineDDA.cs` | E2 | Selector DDA/Bresenham (todas las líneas) | ✅ |
 | Bresenham | `Render/Raster/LineBresenham.cs` | E2 | Selector DDA/Bresenham | ✅ |
 | Círculo punto medio | `Render/Raster/CircleMidpoint.cs` | E2 | S3 | ✅ |
@@ -279,9 +279,9 @@ Esta tabla es la que garantiza que **no falte nada**. Marcar ✅ cuando esté he
 | Proyección en perspectiva | `Geometry/Projection.cs` | E3 | S7 | ⬜ |
 | Wireframe 3D | `Geometry/Mesh.cs`, `Scenes/WireframeScene.cs` | E3 | S7 | ⬜ |
 | Tamaño, posición, orientación y color según el audio | Todas las escenas | Todos | Todas | ⬜ |
-| Recorte del área de visualización | `Render/Clipping/ClipRect.cs` + slider en la UI | E2/E1 | Slider "área de recorte" + modo demo | ⬜ |
-| Personalización (efectos y colores) | `UI/ControlPanel.cs`, `Theme/Palettes.cs` | E1 | Selectores de escena y paleta | ⬜ |
-| Brillo (glow) | `Render/Glow.cs` | E1 | Interruptor de glow | ⬜ |
+| Recorte del área de visualización | `Render/Clipping/ClipRect.cs` + slider en la UI | E2/E1 | Slider "área de recorte" + modo demo | ✅ |
+| Personalización (efectos y colores) | `UI/ControlPanel.cs`, `Theme/Palettes.cs` | E1 | Selectores de escena y paleta | ✅ |
+| Brillo (glow) | `Render/Glow.cs` | E1 | Interruptor de glow | ✅ |
 
 **Modo demo** (para la sustentación): muestra el borde del área de recorte, el nombre de la escena, sus algoritmos
 (`IScene.Algorithms`), los FPS y permite cambiar DDA ↔ Bresenham en vivo.
