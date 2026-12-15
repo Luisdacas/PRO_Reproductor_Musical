@@ -59,18 +59,7 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
 - Afecta a: todos
 
 ---
-
-## D-013 · Diseño de S6 Curvas: Caleidoscopio de curvas (Opción 1)
-- Fecha: 2026-12-14 · Quién: PauloRamos24 · Área: S6 (`Scenes/CurvesScene.cs`)
-- Decisión: un caleidoscopio simétrico con 8 pétalos de curva Bézier en el centro rodeados por un anillo cerrado de curva B-Spline. Los puntos de control de las curvas oscilan con las bandas de frecuencia (graves, medios, agudos) para que "respiren". La rotación global gira más rápido con los agudos y cada golpe (`BeatPulse`) expande momentáneamente la escala de toda la escena. Las líneas se dibujan usando `canvas.DrawPolyline` con los colores de la paleta activa.
-- Alternativas descartadas: Opción 2 (Ondas armónicas superpuestas); Opción 3 (Túnel espiral de Béziers).
-- Afecta a: solo a mí
-
-## D-013 · Diseño de S7 Malla 3D Wireframe: figura que rota y late
-- Fecha: 2026-12-14 · Quién: PauloRamos24 · Área: S7 (`Scenes/WireframeScene.cs`)
-- Decisión: Malla 3D en el centro que gira en X e Y continuamente. Graves → acercan o alejan la figura de la cámara (traslación en Z); agudos → aceleran el giro; golpes (beat) → agrandan la escala un instante (latido) y cada 4 golpes cambia de figura (cubo → esfera → toro); silencio → gira suavemente. El color sale de la paleta activa. Demuestra `Mat4` (escala, rotación, traslación) y perspectiva.
-- Alternativas descartadas: túnel estático de wireframes; pirámide geométrica oscilante sin cambio de forma.
-- Afecta a: solo a mí
+<!-- Nuevas decisiones debajo de esta línea -->
 
 ## D-007 · Diseño de S1 Forma de onda: onda espejo
 - Fecha: 2026-12-14 · Quién: Luisdacas · Área: S1
@@ -119,4 +108,16 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
   crece (tamaño); medios → la ventana y los polígonos giran más rápido (orientación); agudos → los polígonos brillan
   más; golpe → los polígonos salen empujados hacia afuera (posición) y los colores avanzan en la paleta (color).
 - Alternativas descartadas: polígono central con satélites; lluvia de polígonos (se parecía a las burbujas de S3).
+- Afecta a: solo a mí
+
+## D-013 · Diseño de S7 Malla 3D Wireframe: figura que rota y late
+- Fecha: 2026-12-14 · Quién: PauloRamos24 · Área: S7 (`Scenes/WireframeScene.cs`)
+- Decisión: Malla 3D en el centro que gira en X e Y continuamente. Graves → acercan o alejan la figura de la cámara (traslación en Z); agudos → aceleran el giro; golpes (beat) → agrandan la escala un instante (latido) y cada 4 golpes cambia de figura (cubo → esfera → toro); silencio → gira suavemente. El color sale de la paleta activa. Demuestra `Mat4` (escala, rotación, traslación) y perspectiva.
+- Alternativas descartadas: túnel estático de wireframes; pirámide geométrica oscilante sin cambio de forma.
+- Afecta a: solo a mí
+
+## D-014 · Diseño de S6 Curvas: Caleidoscopio de curvas (Opción 1)
+- Fecha: 2026-12-14 · Quién: PauloRamos24 · Área: S6 (`Scenes/CurvesScene.cs`)
+- Decisión: un caleidoscopio simétrico con 8 pétalos de curva Bézier en el centro rodeados por un anillo cerrado de curva B-Spline. Los puntos de control de las curvas oscilan con las bandas de frecuencia (graves, medios, agudos) para que "respiren". La rotación global gira más rápido con los agudos y cada golpe (`BeatPulse`) expande momentáneamente la escala de toda la escena. Las líneas se dibujan usando `canvas.DrawPolyline` con los colores de la paleta activa.
+- Alternativas descartadas: Opción 2 (Ondas armónicas superpuestas); Opción 3 (Túnel espiral de Béziers).
 - Afecta a: solo a mí
