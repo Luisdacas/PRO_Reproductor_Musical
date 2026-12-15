@@ -25,16 +25,16 @@ existen como stubs: compilan pero devuelven valores vacíos.
   (composición) y `Transform(Vec2)`.
   *Hecho cuando:* rotar 90° el punto (1, 0) da (0, 1); componer traslación·rotación da lo esperado. **→ PR pronto.**
 
-- [ ] **2. Transformaciones 3D y proyección** (`Geometry/Mat4.cs`, `Geometry/Projection.cs`)
+- [x] **2. Transformaciones 3D y proyección** (`Geometry/Mat4.cs`, `Geometry/Projection.cs`)
   Matriz 4×4: traslación, escala, rotación en X/Y/Z, composición, `Transform(Vec3)`. Proyección en perspectiva
   x' = d·x/z, y' = d·y/z, trasladada al centro de la pantalla; descartar puntos detrás de la cámara.
   *Hecho cuando:* un punto más lejano se proyecta más cerca del centro.
 
-- [ ] **3. Bézier** (`Geometry/Bezier.cs`)
+- [x] **3. Bézier** (`Geometry/Bezier.cs`)
   Algoritmo de De Casteljau para cualquier número de puntos de control; `Sample` llena una lista de puntos.
   *Hecho cuando:* la curva empieza en el primer punto de control y termina en el último.
 
-- [ ] **4. B-Spline** (`Geometry/BSpline.cs`)
+- [x] **4. B-Spline** (`Geometry/BSpline.cs`)
   Cúbica uniforme (matriz base 1/6·[−1 3 −3 1; 3 −6 3 0; −3 0 3 0; 1 4 1 0]); `Sample` recorre cada tramo.
   *Hecho cuando:* la curva es suave y mover un punto de control solo cambia la zona cercana.
 
