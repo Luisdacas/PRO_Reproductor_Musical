@@ -9,10 +9,10 @@ namespace ReproductorMusical.Scenes
 {
     /// <summary>
     /// Escena 7 (S7): Malla 3D en alambre (Wireframe) que rota y late al ritmo de la música.
-    /// Algoritmos demostrados: Mat4 (rotación, escala, traslación, perspectiva), transformaciones espaciales 3D a 2D.
-    /// Funcionamiento: Muestra una figura geométrica 3D en el centro (cubo, esfera o toro) que gira continuamente.
-    /// - Graves: Acercan o alejan la figura de la cámara (traslación en Z).
-    /// - Agudos: Aceleran la velocidad de giro.
+    /// Algoritmos demostrados: Mat4 (rotación, escala, traslación, perspectiva), transformaciones espaciales 3D a 2D y uso de Mesh.cs.
+    /// Funcionamiento: Muestra una figura geométrica 3D en el centro (cubo, esfera o toro generados con Mesh.cs) que gira continuamente.
+    /// - Graves: Acercan o alejan la figura de la cámara mediante _zOffset dinámico.
+    /// - Agudos y Golpes: Varían dinámicamente el nivel de color y los destellos con la paleta activa.
     /// - Golpes (Beat): Hacen que la figura agrande su escala de golpe (latido) y cambie de forma cíclicamente (cubo -> esfera -> toro).
     /// - Silencio: La figura gira suavemente a velocidad constante.
     /// Rendimiento: Las matrices se combinan una sola vez por cuadro, los cálculos evitan asignaciones (new) en Update/Render,
@@ -21,18 +21,11 @@ namespace ReproductorMusical.Scenes
     public sealed class WireframeScene : IScene
     {
         public string Name => "S7 · Wireframe 3D";
-        public string Algorithms => "Mat4 (Rotación/Escala/Traslación) · Proyección Perspectiva · Mallas Wireframe";
+        public string Algorithms => "Mat4 (Rotación/Escala/Traslación) · Proyección Perspectiva · Mallas Wireframe (Mesh.cs)";
 
         private SceneContext _ctx = null!;
 
-        // Estructura para almacenar una malla 3D (vértices y aristas por pares de índices)
-        private class MeshData
-        {
-            public Vec3[] Vertices { get; set; } = Array.Empty<Vec3>();
-            public (int i1, int i2)[] Edges { get; set; } = Array.Empty<(int, int)>();
-        }
-
-        private MeshData[] _shapes = null!;
+        private Mesh[] _shapes = null!;
         private int _currentShapeIndex = 0;
 
         // Estado de animación y audio
@@ -42,6 +35,8 @@ namespace ReproductorMusical.Scenes
         private float _zOffset = 4.0f;
         private bool _wasBeat;
         private int _beatCount;
+        private float _colorLevel;
+        private float _flash;
 
         // Arreglos reutilizables para proyecciones y estado (sin new en Render)
         private Vec2[] _projectedPoints = Array.Empty<Vec2>();
@@ -56,21 +51,21 @@ namespace ReproductorMusical.Scenes
             _beatScalePulse = 1f;
             _beatCount = 0;
 
-            // Crear las tres mallas una sola vez
-            _shapes = new MeshData[]
+            // Crear las tres mallas usando Mesh.cs una sola vez
+            _shapes = new Mesh[]
             {
-                CreateCube(),
-                CreateSphere(8, 6),
-                CreateTorus(12, 8, 1.2f, 0.4f)
+                Mesh.Cube(),
+                Mesh.Sphere(7, 12),
+                Mesh.Torus(0.6f, 0.2f, 12, 8)
             };
 
             // Determinar el tamaño máximo de vértices para dimensionar buffers auxiliares
             _maxVertices = 0;
             foreach (var shape in _shapes)
             {
-                if (shape.Vertices.Length > _maxVertices)
+                if (shape.Vertices.Count > _maxVertices)
                 {
-                    _maxVertices = shape.Vertices.Length;
+                    _maxVertices = shape.Vertices.Count;
                 }
             }
 
@@ -85,15 +80,19 @@ namespace ReproductorMusical.Scenes
             _angleX += 0.8f * dt * trebleSpeedFactor;
             _angleY += 1.2f * dt * trebleSpeedFactor;
 
-            // Graves acercan o alejan la figura en Z
+            // Graves modifican el offset en Z con el límite solicitado
             float bassEffect = audio.Bass * _ctx.Sensitivity;
-            _zOffset = 4.0f - (bassEffect * 1.2f);
+            _zOffset = MathF.Max(3.2f, 4.5f - bassEffect * 1.2f);
+
+            // Niveles de color y flash según los agudos, golpes y sensibilidad
+            _colorLevel = Math.Clamp(audio.Treble * _ctx.Sensitivity * 0.5f + audio.BeatPulse * 0.5f, 0f, 1f);
+            _flash = audio.BeatPulse;
 
             // Detección de golpes (beat) para latido y cambio de figura
             if (audio.BeatPulse > 0.5f && !_wasBeat)
             {
                 _wasBeat = true;
-                _beatScalePulse = 1.35f * (1.0f + 0.5f * _ctx.Sensitivity);
+                _beatScalePulse = 1f + MathF.Min(0.35f, 0.25f * _ctx.Sensitivity);
                 _beatCount++;
 
                 // Cambiar de figura cada 4 golpes
@@ -114,11 +113,11 @@ namespace ReproductorMusical.Scenes
         public void Render(Canvas canvas)
         {
             var shape = _shapes[_currentShapeIndex];
-            int vertexCount = shape.Vertices.Length;
+            int vertexCount = shape.Vertices.Count;
 
             // Calcular matriz de transformación combinada UNA SOLA VEZ por cuadro:
-            // 1. Escala base y pulso por golpe
-            float baseScale = 1.2f * _beatScalePulse;
+            // 1. Escala base (cambiada a 2.4f por el tamaño de las mallas) y pulso por golpe
+            float baseScale = 2.4f * _beatScalePulse;
             var matScale = Mat4.Scale(baseScale, baseScale, baseScale);
 
             // 2. Rotaciones en X e Y
@@ -145,138 +144,29 @@ namespace ReproductorMusical.Scenes
 
             // Dibujar aristas
             var edges = shape.Edges;
-            int edgeCount = edges.Length;
+            int edgeCount = edges.Count;
 
             for (int i = 0; i < edgeCount; i++)
             {
                 var edge = edges[i];
-                int i1 = edge.i1;
-                int i2 = edge.i2;
+                int i1 = edge.A;
+                int i2 = edge.B;
 
                 if (_projectedValid[i1] && _projectedValid[i2])
                 {
-                    // Obtener color de la paleta muestreando según posición de la arista o beat
-                    float tColor = (float)i / edgeCount;
+                    // Color reactivo al audio y a la posición de la arista
+                    float tColor = Math.Clamp(0.15f + 0.35f * i / edgeCount + 0.5f * _colorLevel, 0f, 1f);
                     uint color = _ctx.Palette.Sample(tColor);
+
+                    // Aclarar con el flash de los golpes
+                    if (_flash > 0.001f)
+                    {
+                        color = ColorUtil.Lerp(color, 0xFFFFFFFF, _flash * 0.5f);
+                    }
+
                     canvas.DrawLine(_projectedPoints[i1], _projectedPoints[i2], color);
                 }
             }
-        }
-
-        // --- Generadores de Mallas 3D ---
-
-        private static MeshData CreateCube()
-        {
-            var vertices = new Vec3[]
-            {
-                new Vec3(-1, -1, -1), // 0
-                new Vec3( 1, -1, -1), // 1
-                new Vec3( 1,  1, -1), // 2
-                new Vec3(-1,  1, -1), // 3
-                new Vec3(-1, -1,  1), // 4
-                new Vec3( 1, -1,  1), // 5
-                new Vec3( 1,  1,  1), // 6
-                new Vec3(-1,  1,  1)  // 7
-            };
-
-            var edges = new (int, int)[]
-            {
-                (0,1), (1,2), (2,3), (3,0), // Cara trasera
-                (4,5), (5,6), (6,7), (7,4), // Cara delantera
-                (0,4), (1,5), (2,6), (3,7)  // Conexiones
-            };
-
-            return new MeshData { Vertices = vertices, Edges = edges };
-        }
-
-        private static MeshData CreateSphere(int stacks, int slices)
-        {
-            var vertexList = new List<Vec3>();
-            float radius = 1.0f;
-
-            for (int i = 0; i <= stacks; i++)
-            {
-                float phi = (float)(i * Math.PI / stacks);
-                float sinPhi = (float)Math.Sin(phi);
-                float cosPhi = (float)Math.Cos(phi);
-
-                for (int j = 0; j < slices; j++)
-                {
-                    float theta = (float)(j * 2.0 * Math.PI / slices);
-                    float x = radius * sinPhi * (float)Math.Cos(theta);
-                    float y = radius * cosPhi;
-                    float z = radius * sinPhi * (float)Math.Sin(theta);
-
-                    vertexList.Add(new Vec3(x, y, z));
-                }
-            }
-
-            var edgeList = new List<(int, int)>();
-            for (int i = 0; i < stacks; i++)
-            {
-                for (int j = 0; j < slices; j++)
-                {
-                    int nextJ = (j + 1) % slices;
-                    int curr = i * slices + j;
-                    int next = i * slices + nextJ;
-                    int below = (i + 1) * slices + j;
-                    int belowNext = (i + 1) * slices + nextJ;
-
-                    // Línea horizontal
-                    edgeList.Add((curr, next));
-                    // Línea vertical
-                    if (i < stacks - 1)
-                    {
-                        edgeList.Add((curr, below));
-                    }
-                }
-            }
-
-            return new MeshData { Vertices = vertexList.ToArray(), Edges = edgeList.ToArray() };
-        }
-
-        private static MeshData CreateTorus(int majorSegments, int minorSegments, float majorRadius, float minorRadius)
-        {
-            var vertexList = new List<Vec3>();
-            var edgeList = new List<(int, int)>();
-
-            for (int i = 0; i < majorSegments; i++)
-            {
-                float u = (float)(i * 2.0 * Math.PI / majorSegments);
-                float cosU = (float)Math.Cos(u);
-                float sinU = (float)Math.Sin(u);
-
-                for (int j = 0; j < minorSegments; j++)
-                {
-                    float v = (float)(j * 2.0 * Math.PI / minorSegments);
-                    float cosV = (float)Math.Cos(v);
-                    float sinV = (float)Math.Sin(v);
-
-                    float x = (majorRadius + minorRadius * cosV) * cosU;
-                    float y = minorRadius * sinV;
-                    float z = (majorRadius + minorRadius * cosV) * sinU;
-
-                    vertexList.Add(new Vec3(x, y, z));
-                }
-            }
-
-            for (int i = 0; i < majorSegments; i++)
-            {
-                int nextI = (i + 1) % majorSegments;
-                for (int j = 0; j < minorSegments; j++)
-                {
-                    int nextJ = (j + 1) % minorSegments;
-
-                    int current = i * minorSegments + j;
-                    int right = nextI * minorSegments + j;
-                    int down = i * minorSegments + nextJ;
-
-                    edgeList.Add((current, right));
-                    edgeList.Add((current, down));
-                }
-            }
-
-            return new MeshData { Vertices = vertexList.ToArray(), Edges = edgeList.ToArray() };
         }
     }
 }
