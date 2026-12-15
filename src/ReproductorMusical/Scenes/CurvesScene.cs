@@ -1,4 +1,5 @@
 using ReproductorMusical.Audio;
+using ReproductorMusical.Geometry;
 using ReproductorMusical.Render;
 
 namespace ReproductorMusical.Scenes;
@@ -8,8 +9,11 @@ namespace ReproductorMusical.Scenes;
 /// Debe demostrar (obligatorio, docs/PLAN.md §4.1): Curvas Bézier y B-Spline cuyos puntos de control se mueven con el audio; rotación y escala 2D.
 /// </summary>
 /// <remarks>
-/// TODO(E3 · PauloRamos24): implementar. El diseño visual lo decide el dueño con la IA (2–3 opciones) y se anota en docs/DECISIONES.md.
-/// Pista: Bezier.Sample / BSpline.Sample a una lista reutilizable y luego canvas.DrawPolyline.
+/// Diseño: Caleidoscopio de curvas (Opción 1).
+/// - Un pétalo central hecho con una curva Bézier que se repite 8 veces con simetría radial (Mat3.Rotation).
+/// - Un anillo cerrado exterior hecho con una B-Spline.
+/// - Los puntos de control reaccionan a las bandas de audio (graves, medios, agudos).
+/// - La rotación global acelera con los agudos y cada golpe (BeatPulse) agranda la escala.
 /// </remarks>
 public sealed class CurvesScene : IScene
 {
@@ -18,18 +22,130 @@ public sealed class CurvesScene : IScene
     public string Name => "S6 · Curvas";
     public string Algorithms => "Bézier · B-Spline · Mat3";
 
+    // Estado de animación y audio
+    private float _rotationAngle;
+    private float _scaleAnim;
+    private float _bassVal;
+    private float _midVal;
+
+    // Listas reutilizables para evitar asignaciones en bucles
+    private readonly List<Vec2> _bezierBaseCtrl = new();
+    private readonly List<Vec2> _bezierSample = new();
+    private readonly List<Vec2> _transformedBezier = new();
+
+    private readonly List<Vec2> _bsplineBaseCtrl = new();
+    private readonly List<Vec2> _bsplineSample = new();
+
     public void Initialize(SceneContext ctx)
     {
         _ctx = ctx;
+        _rotationAngle = 0f;
+        _scaleAnim = 1f;
+        _bassVal = 0f;
+        _midVal = 0f;
+
+        // Definir puntos de control iniciales para el pétalo Bézier (4 puntos)
+        _bezierBaseCtrl.Add(new Vec2(0f, 0f));
+        _bezierBaseCtrl.Add(new Vec2(30f, -80f));
+        _bezierBaseCtrl.Add(new Vec2(80f, -50f));
+        _bezierBaseCtrl.Add(new Vec2(0f, 0f));
+
+        // Definir puntos de control iniciales para la B-Spline cerrada (necesita al menos 4, idealmente ciclada)
+        float ringRadius = 120f;
+        int ringPoints = 8;
+        for (int i = 0; i < ringPoints + 3; i++)
+        {
+            float angle = (i % ringPoints) * (2f * MathF.PI / ringPoints);
+            float x = MathF.Cos(angle) * ringRadius;
+            float y = MathF.Sin(angle) * ringRadius;
+            _bsplineBaseCtrl.Add(new Vec2(x, y));
+        }
     }
 
     public void Update(AudioFrame audio, float dt)
     {
-        // TODO(E3): actualizar el estado con el audio (multiplicar la reacción por _ctx.Sensitivity).
+        float sens = _ctx.Sensitivity;
+
+        _bassVal = audio.Bass * sens;
+        _midVal = audio.Mid * sens;
+
+        // Velocidad de rotación aumenta con los agudos y medios
+        float treble = audio.Treble * sens;
+        float speed = 0.5f + treble * 2.0f;
+        _rotationAngle += speed * dt;
+
+        // Escala responde al golpe (BeatPulse) y RMS
+        float targetScale = 1.0f + audio.BeatPulse * 0.4f * sens + audio.Rms * 0.2f * sens;
+        _scaleAnim += (targetScale - _scaleAnim) * 10f * dt; // Suavizado
     }
 
     public void Render(Canvas canvas)
     {
-        // TODO(E3): dibujar solo con los métodos de canvas y los colores de _ctx.Palette.
+        float cx = _ctx.Width / 2f;
+        float cy = _ctx.Height / 2f;
+
+        // Colores de la paleta actual usando Sample(t)
+        uint primaryColor = _ctx.Palette.Sample(0.2f);
+        uint secondaryColor = _ctx.Palette.Sample(0.6f);
+        uint accentColor = _ctx.Palette.Sample(0.9f);
+
+        float bass = _bassVal;
+        float mid = _midVal;
+
+        // 1. Muestrear curva Bézier base con deformación por graves
+        List<Vec2> currentBezierCtrl = new List<Vec2>(_bezierBaseCtrl);
+        currentBezierCtrl[1] = new Vec2(30f + bass * 40f, -80f - bass * 30f);
+        currentBezierCtrl[2] = new Vec2(80f + mid * 30f, -50f + bass * 20f);
+
+        Bezier.Sample(currentBezierCtrl, 25, _bezierSample);
+
+        // Matriz de escala global por pulso de golpe y traslación al centro
+        Mat3 globalTransform = Mat3.Translation(cx, cy) *
+                               Mat3.Scale(_scaleAnim, _scaleAnim) *
+                               Mat3.Rotation(_rotationAngle);
+
+        // 2. Dibujar pétalos con simetría radial (8 repeticiones)
+        int petalCount = 8;
+        for (int i = 0; i < petalCount; i++)
+        {
+            float petalAngle = i * (2f * MathF.PI / petalCount);
+            Mat3 petalMatrix = globalTransform * Mat3.Rotation(petalAngle);
+
+            // Transformar puntos del pétalo
+            _transformedBezier.Clear();
+            foreach (var p in _bezierSample)
+            {
+                _transformedBezier.Add(petalMatrix.Transform(p));
+            }
+
+            uint color = (i % 2 == 0) ? primaryColor : secondaryColor;
+            canvas.DrawPolyline(_transformedBezier, color);
+        }
+
+        // 3. Muestrear B-Spline exterior deformada por medios y agudos
+        List<Vec2> currentBSplineCtrl = new List<Vec2>();
+        float ringRadius = 130f + mid * 35f;
+        int ringPoints = _bsplineBaseCtrl.Count - 3;
+        for (int i = 0; i < _bsplineBaseCtrl.Count; i++)
+        {
+            float angle = (i % ringPoints) * (2f * MathF.PI / ringPoints);
+            float rOffset = MathF.Sin(i * 3f + _rotationAngle * 2f) * (bass * 15f);
+            float currentR = ringRadius + rOffset;
+            currentBSplineCtrl.Add(new Vec2(MathF.Cos(angle) * currentR, MathF.Sin(angle) * currentR));
+        }
+
+        BSpline.Sample(currentBSplineCtrl, 10, _bsplineSample);
+
+        Mat3 bsplineMatrix = Mat3.Translation(cx, cy) *
+                             Mat3.Scale(_scaleAnim * 1.05f, _scaleAnim * 1.05f) *
+                             Mat3.Rotation(-_rotationAngle * 0.5f);
+
+        List<Vec2> transformedBSpline = new List<Vec2>();
+        foreach (var p in _bsplineSample)
+        {
+            transformedBSpline.Add(bsplineMatrix.Transform(p));
+        }
+
+        canvas.DrawPolyline(transformedBSpline, accentColor);
     }
 }

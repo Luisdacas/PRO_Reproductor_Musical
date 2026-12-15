@@ -48,7 +48,7 @@ existen como stubs: compilan pero devuelven valores vacíos.
   *Debe demostrar:* modelos wireframe con **transformaciones 3D** y **proyección en perspectiva**, reaccionando al audio.
   *Hecho cuando:* reacciona a la música y su diseño está anotado en DECISIONES.
 
-- [ ] **7. S6 Curvas** (`Scenes/CurvesScene.cs`)
+- [x] **7. S6 Curvas** (`Scenes/CurvesScene.cs`)
   *Debe demostrar:* curvas **Bézier y B-Spline** cuyos puntos de control se mueven con el audio; **rotación y escala 2D**.
   *Hecho cuando:* se ven las dos curvas reaccionando a la música y su diseño está anotado en DECISIONES.
 
