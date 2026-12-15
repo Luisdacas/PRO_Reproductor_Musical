@@ -89,3 +89,14 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
 - Ajuste tras probarla: menos burbujas en pantalla y reacción más marcada (con cada golpe crecen y aceleran).
 - Alternativas descartadas: latido central con órbitas; rejilla de anillos.
 - Afecta a: solo a mí
+
+## D-011 · Diseño de S4 Líneas y recorte: abanicos láser
+- Fecha: 2026-12-14 · Quién: AjvDani · Área: S4 (`Scenes/LinesClipScene.cs`)
+- Decisión: emisores en la parte de abajo lanzan abanicos de haces largos (salen de la pantalla) que barren de lado a
+  lado, rotados con `Mat3.RotationAround` y recortados con Cohen-Sutherland (`DrawLine`) contra un área de recorte
+  visible (`DrawClipBorder`). Graves → apertura del abanico (tamaño); medios → velocidad del barrido (orientación) y
+  vaivén de los emisores (posición); agudos → más haces y más brillo; golpe → el barrido cambia de sentido y los colores
+  rotan en la paleta (color); volumen → el área de recorte respira. El área de la escena siempre queda dentro del área
+  que elige el usuario con el slider "Recorte".
+- Alternativas descartadas: ventana escáner (lupa que recorre una telaraña de líneas); túnel de cuadros concéntricos.
+- Afecta a: solo a mí

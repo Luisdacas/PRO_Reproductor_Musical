@@ -51,7 +51,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
 
 ## Escenas (la IA te propone opciones de diseño y tú eliges)
 
-- [ ] **7. S4 Líneas y recorte** (`Scenes/LinesClipScene.cs`)
+- [x] **7. S4 Líneas y recorte** (`Scenes/LinesClipScene.cs`)
   *Debe demostrar:* líneas que rotan (`Mat3`) y salen del área visible, recortadas con **Cohen-Sutherland**; el área de
   recorte se ve y se ajusta.
   *Hecho cuando:* reacciona a la música y su diseño está anotado en DECISIONES.
