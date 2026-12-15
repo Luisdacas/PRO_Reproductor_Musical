@@ -100,3 +100,13 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
   que elige el usuario con el slider "Recorte".
 - Alternativas descartadas: ventana escáner (lupa que recorre una telaraña de líneas); túnel de cuadros concéntricos.
 - Afecta a: solo a mí
+
+## D-012 · Diseño de S5 Polígonos: ventana hexagonal
+- Fecha: 2026-12-14 · Quién: AjvDani · Área: S5 (`Scenes/PolygonsScene.cs`)
+- Decisión: un hexágono grande gira en el centro como una ventana. Detrás flotan triángulos, cuadrados y pentágonos
+  rellenos con Flood Fill, y solo se ve la parte que queda dentro del hexágono: cada uno se recorta con
+  Sutherland-Hodgman contra el hexágono, y después contra el área del usuario (slider "Recorte"). Graves → la ventana
+  crece (tamaño); medios → la ventana y los polígonos giran más rápido (orientación); agudos → los polígonos brillan
+  más; golpe → los polígonos salen empujados hacia afuera (posición) y los colores avanzan en la paleta (color).
+- Alternativas descartadas: polígono central con satélites; lluvia de polígonos (se parecía a las burbujas de S3).
+- Afecta a: solo a mí
