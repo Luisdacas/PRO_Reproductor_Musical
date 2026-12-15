@@ -18,8 +18,6 @@ public sealed class Mesh
         var mesh = new Mesh();
         
         // 8 vértices del cubo: combinaciones de ±0.5
-        // 0: (-0.5, -0.5, -0.5), 1: (0.5, -0.5, -0.5), 2: (0.5, 0.5, -0.5), 3: (-0.5, 0.5, -0.5)
-        // 4: (-0.5, -0.5,  0.5), 5: (0.5, -0.5,  0.5), 6: (0.5, 0.5,  0.5), 7: (-0.5, 0.5,  0.5)
         for (int z = 0; z < 2; z++)
         {
             float zVal = (z == 0) ? -0.5f : 0.5f;
@@ -35,7 +33,6 @@ public sealed class Mesh
         }
 
         // 12 aristas uniendo los vértices sin duplicados ni aristas a sí mismo
-        // Tapa inferior (z = 0): 0-1, 1-3, 3-2, 2-0 (orden correcto de índice: 0,1,2,3 -> (0,1), (1,3) -> en realidad por índices binarios:)
         // Vértices ordenados por índice binario (x + 2*y + 4*z):
         // 0: (0,0,0) -> (-0.5, -0.5, -0.5)
         // 1: (1,0,0) -> ( 0.5, -0.5, -0.5)
@@ -131,8 +128,9 @@ public sealed class Mesh
                 // Arista horizontal en el anillo actual
                 mesh.Edges.Add((currentCurr, currentNext));
 
-                // Arista vertical (meridiano) hacia el siguiente anillo
-                mesh.Edges.Add((currentCurr, nextCurr));
+                // Arista vertical (meridiano) hacia el siguiente anillo; el último se une al polo sur en el paso 3
+                if (i < latitudes - 1)
+                    mesh.Edges.Add((currentCurr, nextCurr));
             }
         }
 
