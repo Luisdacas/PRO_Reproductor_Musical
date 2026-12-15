@@ -1,3 +1,4 @@
+using ReproductorMusical.Audio;
 using ReproductorMusical.Render;
 using ReproductorMusical.Theme;
 
@@ -7,17 +8,19 @@ namespace ReproductorMusical.UI;
 /// Panel inferior con los controles del reproductor y de personalización.
 /// </summary>
 /// <remarks>
-/// TODO(E1 · Luisdacas): los controles ya están colocados. Falta conectarlos:
-///  - Abrir: OpenFileDialog con filtro "Audio (*.mp3;*.wav)|*.mp3;*.wav" → player.Load(...).
-///  - Play/Pausa, Stop, Volumen, barra de progreso + etiqueta de tiempo (actualizar en UpdatePlayback).
-///  - Paleta, sensibilidad, algoritmo de línea, área de recorte, glow e intensidad (ver propiedades de abajo).
-/// Lo que ya funciona: selector de escena, casillas de glow y modo demo (se leen desde MainForm).
+/// Los controles del reproductor se conectan con <see cref="BindPlayer"/>.
+/// Los de personalización se exponen como propiedades y MainForm las lee en cada cuadro.
 /// </remarks>
 internal sealed class ControlPanel : UserControl
 {
+    private const string PlayText = "▶ Reproducir";
+    private const string PauseText = "⏸ Pausa";
+
+    private AudioPlayer? _player;
+
     // ── Reproductor ──
     public Button OpenButton { get; } = new() { Text = "Abrir…", AutoSize = true };
-    public Button PlayPauseButton { get; } = new() { Text = "▶ Reproducir", AutoSize = true };
+    public Button PlayPauseButton { get; } = new() { Text = PlayText, AutoSize = true, MinimumSize = new Size(105, 0) };
     public Button StopButton { get; } = new() { Text = "■ Detener", AutoSize = true };
     public TrackBar VolumeBar { get; } = new() { Minimum = 0, Maximum = 100, Value = 80, TickStyle = TickStyle.None, Width = 110 };
     public TrackBar ProgressBar { get; } = new() { Minimum = 0, Maximum = 1000, TickStyle = TickStyle.None, Width = 320 };
@@ -36,6 +39,10 @@ internal sealed class ControlPanel : UserControl
     public bool GlowEnabled => GlowCheck.Checked;
     public float GlowIntensity => GlowBar.Value / 10f;
     public bool DemoMode => DemoCheck.Checked;
+    public Palette SelectedPalette => (Palette)PaletteSelector.SelectedItem!;
+    public LineAlgorithm LineMode => (LineAlgorithm)LineAlgorithmSelector.SelectedItem!;
+    public float Sensitivity => SensitivityBar.Value / 10f;          // 0.1 a 3 (1 = normal)
+    public float ClipMargin => ClipBar.Value / 100f;                  // 0 = toda la pantalla, 0.4 = 40 % por lado
 
     /// <summary>Se dispara al elegir otra escena; el argumento es el índice en SceneRegistry.</summary>
     public event Action<int>? SceneIndexChanged;
@@ -89,10 +96,67 @@ internal sealed class ControlPanel : UserControl
         if (SceneSelector.Items.Count > 0) SceneSelector.SelectedIndex = 0;
     }
 
-    /// <summary>Se llama en cada cuadro para refrescar progreso y tiempo.</summary>
+    /// <summary>Conecta los botones, el volumen y la barra de progreso con el reproductor.</summary>
+    public void BindPlayer(AudioPlayer player)
+    {
+        _player = player;
+        player.Volume = VolumeBar.Value / 100f;
+
+        OpenButton.Click += (_, _) => OpenFile();
+        PlayPauseButton.Click += (_, _) =>
+        {
+            if (player.IsPlaying) player.Pause();
+            else TryAudio(player.Play, "No se pudo reproducir el audio.");
+        };
+        StopButton.Click += (_, _) => player.Stop();
+        VolumeBar.ValueChanged += (_, _) => player.Volume = VolumeBar.Value / 100f;
+
+        // Scroll solo se dispara cuando el usuario mueve la barra, no cuando la movemos desde el código.
+        ProgressBar.Scroll += (_, _) =>
+            player.Position = player.Duration * ((double)ProgressBar.Value / ProgressBar.Maximum);
+    }
+
+    /// <summary>Se llama en cada cuadro para refrescar botón, progreso y tiempo.</summary>
     public void UpdatePlayback()
     {
-        // TODO(E1): mover ProgressBar y actualizar TimeLabel con player.Position / player.Duration.
+        if (_player == null) return;
+
+        PlayPauseButton.Text = _player.IsPlaying ? PauseText : PlayText;
+
+        TimeSpan position = _player.Position;
+        TimeSpan duration = _player.Duration;
+        TimeLabel.Text = $"{position:mm\\:ss} / {duration:mm\\:ss}";
+
+        // Capture es true mientras el usuario arrastra la barra: en ese momento no se la movemos.
+        if (ProgressBar.Capture) return;
+        double fraction = duration > TimeSpan.Zero ? position / duration : 0;
+        ProgressBar.Value = (int)(fraction * ProgressBar.Maximum);
+    }
+
+    private void OpenFile()
+    {
+        using var dialog = new OpenFileDialog
+        {
+            Title = "Abrir música",
+            Filter = "Audio (*.mp3;*.wav)|*.mp3;*.wav",
+        };
+        if (dialog.ShowDialog(FindForm()) != DialogResult.OK) return;
+
+        TryAudio(() => _player!.Load(dialog.FileName), "No se pudo abrir el archivo.");
+    }
+
+    // Un archivo dañado o la falta de dispositivo de sonido no deben cerrar la app: se avisa con un mensaje.
+    private void TryAudio(Action action, string message)
+    {
+        try
+        {
+            action();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(FindForm(), $"{message}\n{ex.Message}", "Reproductor",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
     }
 
     private static FlowLayoutPanel NewRow() => new()

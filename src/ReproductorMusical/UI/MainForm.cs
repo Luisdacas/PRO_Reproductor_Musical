@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Drawing.Imaging;
 using ReproductorMusical.Audio;
 using ReproductorMusical.Render;
+using ReproductorMusical.Render.Clipping;
 using ReproductorMusical.Scenes;
 using ReproductorMusical.Theme;
 
@@ -61,9 +62,7 @@ public sealed class MainForm : Form
         };
         _controls.SetScenes(_scenes.Select(s => s.Name));
 
-        // TODO(E1): conectar los botones del reproductor y los controles de personalización
-        // (paleta → _context.Palette, sensibilidad → _context.Sensitivity, línea → _canvas.LineMode,
-        //  recorte → _canvas.Clip = ClipRect.FromMargin(...)).
+        _controls.BindPlayer(_player);
 
         _timer.Tick += (_, _) => RenderFrame();
         _timer.Start();
@@ -78,6 +77,7 @@ public sealed class MainForm : Form
 
         try
         {
+            ApplySettings();
             AudioFrame audio = _analyzer.GetFrame();
             _currentScene.Update(audio, dt);
 
@@ -101,6 +101,15 @@ public sealed class MainForm : Form
 
         _controls.UpdatePlayback();
         _view.Invalidate();
+    }
+
+    /// <summary>Pasa lo elegido en el panel a las escenas (contexto) y al lienzo.</summary>
+    private void ApplySettings()
+    {
+        _context.Palette = _controls.SelectedPalette;
+        _context.Sensitivity = _controls.Sensitivity;
+        _canvas.LineMode = _controls.LineMode;
+        _canvas.Clip = ClipRect.FromMargin(RenderWidth, RenderHeight, _controls.ClipMargin);
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
