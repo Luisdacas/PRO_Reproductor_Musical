@@ -62,6 +62,12 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
 
 <!-- Nuevas decisiones debajo de esta línea -->
 
+## D-013 · Diseño de S7 Malla 3D Wireframe: figura que rota y late
+- Fecha: 2026-12-14 · Quién: PauloRamos24 · Área: S7 (`Scenes/WireframeScene.cs`)
+- Decisión: Malla 3D en el centro que gira en X e Y continuamente. Graves → acercan o alejan la figura de la cámara (traslación en Z); agudos → aceleran el giro; golpes (beat) → agrandan la escala un instante (latido) y cada 4 golpes cambia de figura (cubo → esfera → toro); silencio → gira suavemente. El color sale de la paleta activa. Demuestra `Mat4` (escala, rotación, traslación) y perspectiva.
+- Alternativas descartadas: túnel estático de wireframes; pirámide geométrica oscilante sin cambio de forma.
+- Afecta a: solo a mí
+
 ## D-007 · Diseño de S1 Forma de onda: onda espejo
 - Fecha: 2026-12-14 · Quién: Luisdacas · Área: S1
 - Decisión: la onda y su reflejo, como alas simétricas. Cada tramo toma color según su amplitud, los graves separan

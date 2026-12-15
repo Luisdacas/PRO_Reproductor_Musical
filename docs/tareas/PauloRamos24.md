@@ -38,13 +38,13 @@ existen como stubs: compilan pero devuelven valores vacíos.
   Cúbica uniforme (matriz base 1/6·[−1 3 −3 1; 3 −6 3 0; −3 0 3 0; 1 4 1 0]); `Sample` recorre cada tramo.
   *Hecho cuando:* la curva es suave y mover un punto de control solo cambia la zona cercana.
 
-- [ ] **5. Mallas 3D** (`Geometry/Mesh.cs`)
+- [x] **5. Mallas 3D** (`Geometry/Mesh.cs`)
   Vértices + aristas para cubo, esfera (latitud/longitud), toro y malla plana (terreno).
   *Hecho cuando:* cada malla tiene sus vértices y aristas correctos (no hay aristas sueltas ni repetidas).
 
 ## Escenas (la IA te propone opciones de diseño y tú eliges)
 
-- [ ] **6. S7 Wireframe 3D** (`Scenes/WireframeScene.cs`)
+- [x] **6. S7 Wireframe 3D** (`Scenes/WireframeScene.cs`)
   *Debe demostrar:* modelos wireframe con **transformaciones 3D** y **proyección en perspectiva**, reaccionando al audio.
   *Hecho cuando:* reacciona a la música y su diseño está anotado en DECISIONES.
 
