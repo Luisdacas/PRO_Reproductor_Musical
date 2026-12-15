@@ -271,7 +271,7 @@ Esta tabla es la que garantiza que **no falte nada**. Marcar ✅ cuando esté he
 | Flood Fill | `Render/Raster/FloodFill.cs` | E2 | S2, S5 | ✅ |
 | Cohen-Sutherland | `Render/Clipping/CohenSutherland.cs` | E2 | S4 | ✅ |
 | Sutherland-Hodgman | `Render/Clipping/SutherlandHodgman.cs` | E2 | S5 (y S6 si se usa en el caleidoscopio) | ✅ |
-| Círculos, elipses, líneas y polígonos sincronizados | Escenas S3, S4, S5 | E1/E2 | S3, S4, S5 | ⬜ |
+| Círculos, elipses, líneas y polígonos sincronizados | Escenas S3, S4, S5 | E1/E2 | S3, S4, S5 | ✅ |
 | Bézier | `Geometry/Bezier.cs` | E3 | S6 | ⬜ |
 | B-Spline | `Geometry/BSpline.cs` | E3 | S6 | ⬜ |
 | Transformaciones 2D | `Geometry/Mat3.cs` | E3 | S4, S6 | ⬜ |

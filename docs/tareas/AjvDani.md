@@ -56,7 +56,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
   recorte se ve y se ajusta.
   *Hecho cuando:* reacciona a la música y su diseño está anotado en DECISIONES.
 
-- [ ] **8. S5 Polígonos** (`Scenes/PolygonsScene.cs`)
+- [x] **8. S5 Polígonos** (`Scenes/PolygonsScene.cs`)
   *Debe demostrar:* polígonos rellenos con **Flood Fill**, recortados con **Sutherland-Hodgman**, que se transforman con el audio.
   *Hecho cuando:* reacciona a la música y su diseño está anotado en DECISIONES.
 

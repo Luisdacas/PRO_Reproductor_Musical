@@ -37,7 +37,7 @@ namespace ReproductorMusical.Render.Clipping;
 /// borde de recorte. En pantalla esas aristas caen justo sobre el borde del área visible.</para>
 ///
 /// <para><b>Se usa en:</b> <c>Canvas.DrawPolygon</c> y <c>Canvas.FillPolygon</c> (escena S5 · Polígonos y las
-/// barras de S2), siempre contra el rectángulo de <c>Canvas.Clip</c>.</para>
+/// barras de S2), contra el rectángulo de <c>Canvas.Clip</c>; y directamente en S5, contra un hexágono que gira.</para>
 /// </remarks>
 public static class SutherlandHodgman
 {
