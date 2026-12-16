@@ -10,7 +10,7 @@ namespace ReproductorMusical.Scenes;
 /// Debe demostrar (obligatorio, docs/PLAN.md §4.1): Líneas que rotan (Mat3) y salen del área visible, recortadas con Cohen-Sutherland; el área de recorte se ve y se ajusta.
 /// </summary>
 /// <remarks>
-/// <para><b>Diseño (D-007, "abanicos láser"):</b> tres emisores debajo de la pantalla lanzan abanicos de haces muy largos
+/// <para><b>Diseño (D-011, "abanicos láser"):</b> tres emisores debajo de la pantalla lanzan abanicos de haces muy largos
 /// que barren de lado a lado. Cada haz es una línea que sale del área visible; Cohen-Sutherland la corta justo en el
 /// borde del área (que se dibuja con <see cref="Canvas.DrawClipBorder"/>), y DDA o Bresenham la rasterizan.</para>
 ///

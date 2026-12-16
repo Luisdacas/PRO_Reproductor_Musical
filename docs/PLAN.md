@@ -272,13 +272,13 @@ Esta tabla es la que garantiza que **no falte nada**. Marcar ✅ cuando esté he
 | Cohen-Sutherland | `Render/Clipping/CohenSutherland.cs` | E2 | S4 | ✅ |
 | Sutherland-Hodgman | `Render/Clipping/SutherlandHodgman.cs` | E2 | S5 (y S6 si se usa en el caleidoscopio) | ✅ |
 | Círculos, elipses, líneas y polígonos sincronizados | Escenas S3, S4, S5 | E1/E2 | S3, S4, S5 | ✅ |
-| Bézier | `Geometry/Bezier.cs` | E3 | S6 | ⬜ |
-| B-Spline | `Geometry/BSpline.cs` | E3 | S6 | ⬜ |
-| Transformaciones 2D | `Geometry/Mat3.cs` | E3 | S4, S6 | ⬜ |
-| Transformaciones 3D | `Geometry/Mat4.cs` | E3 | S7 | ⬜ |
-| Proyección en perspectiva | `Geometry/Projection.cs` | E3 | S7 | ⬜ |
-| Wireframe 3D | `Geometry/Mesh.cs`, `Scenes/WireframeScene.cs` | E3 | S7 | ⬜ |
-| Tamaño, posición, orientación y color según el audio | Todas las escenas | Todos | Todas | ⬜ |
+| Bézier | `Geometry/Bezier.cs` | E3 | S6 | ✅ |
+| B-Spline | `Geometry/BSpline.cs` | E3 | S6 | ✅ |
+| Transformaciones 2D | `Geometry/Mat3.cs` | E3 | S4, S6 | ✅ |
+| Transformaciones 3D | `Geometry/Mat4.cs` | E3 | S7 | ✅ |
+| Proyección en perspectiva | `Geometry/Projection.cs` | E3 | S7 | ✅ |
+| Wireframe 3D | `Geometry/Mesh.cs`, `Scenes/WireframeScene.cs` | E3 | S7 | ✅ |
+| Tamaño, posición, orientación y color según el audio | Todas las escenas | Todos | Todas | ✅ |
 | Recorte del área de visualización | `Render/Clipping/ClipRect.cs` + slider en la UI | E2/E1 | Slider "área de recorte" + modo demo | ✅ |
 | Personalización (efectos y colores) | `UI/ControlPanel.cs`, `Theme/Palettes.cs` | E1 | Selectores de escena y paleta | ✅ |
 | Brillo (glow) | `Render/Glow.cs` | E1 | Interruptor de glow | ✅ |
@@ -324,11 +324,11 @@ Si alguien se atrasa: avisar en el grupo apenas pase. Las escenas se pueden simp
 
 El proyecto está **terminado y funcional** solo cuando se cumple **todo** esto:
 
-- [ ] a) Todas las filas de la tabla de trazabilidad (§5) tienen ✅.
-- [ ] b) `main` compila sin errores y la app abre.
-- [ ] c) Probado con un MP3 y un WAV: reproducir, pausar, detener, volumen, todas las escenas, paletas y glow, sin errores.
-- [ ] d) Las ramas de los tres ya están mergeadas en `main`.
-- [ ] e) El README tiene capturas.
+- [x] a) Todas las filas de la tabla de trazabilidad (§5) tienen ✅.
+- [x] b) `main` compila sin errores y la app abre.
+- [x] c) Probado con un MP3 y un WAV: reproducir, pausar, detener, volumen, todas las escenas, paletas y glow, sin errores.
+- [x] d) Las ramas de los tres ya están mergeadas en `main`.
+- [x] e) El README tiene capturas.
 
 En ese momento se crea el tag **`v1.0-entregable`**: la versión segura a la que se vuelve si una mejora sale mal.
 

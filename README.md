@@ -7,7 +7,14 @@ transformaciones geométricas y proyección en perspectiva.
 
 Proyecto de la asignatura de Computación Gráfica, Universidad de las Fuerzas Armadas ESPE.
 
-> 📸 *Capturas de pantalla: pendiente.*
+## Capturas
+
+| | |
+|---|---|
+| ![S1 · Forma de onda](docs/capturas/s1-forma-de-onda.png)<br>S1 · Forma de onda | ![S2 · Espectro](docs/capturas/s2-espectro.png)<br>S2 · Espectro |
+| ![S3 · Figuras](docs/capturas/s3-figuras.png)<br>S3 · Figuras | ![S4 · Líneas y recorte](docs/capturas/s4-lineas-y-recorte.png)<br>S4 · Líneas y recorte |
+| ![S5 · Polígonos](docs/capturas/s5-poligonos.png)<br>S5 · Polígonos | ![S6 · Curvas](docs/capturas/s6-curvas.png)<br>S6 · Curvas |
+| ![S7 · Wireframe 3D](docs/capturas/s7-wireframe-3d.png)<br>S7 · Wireframe 3D | |
 
 ## Funcionalidades
 
