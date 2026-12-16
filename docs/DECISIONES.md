@@ -121,3 +121,10 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
 - Decisión: un caleidoscopio simétrico con 8 pétalos de curva Bézier en el centro rodeados por un anillo cerrado de curva B-Spline. Los puntos de control de las curvas oscilan con las bandas de frecuencia (graves, medios, agudos) para que "respiren". La rotación global gira más rápido con los agudos y cada golpe (`BeatPulse`) expande momentáneamente la escala de toda la escena. Las líneas se dibujan usando `canvas.DrawPolyline` con los colores de la paleta activa.
 - Alternativas descartadas: Opción 2 (Ondas armónicas superpuestas); Opción 3 (Túnel espiral de Béziers).
 - Afecta a: solo a mí
+
+## D-015 · Escena adicional S8: columnas de luz
+- Fecha: 2026-12-15 · Quién: Luisdacas · Área: S8
+- Decisión: escena nueva de haces verticales en abanico, inspirada en un show de láser. Cada haz sigue una banda (graves
+  al centro, en espejo), se balancea según el volumen y cada golpe aclara los colores y agranda las puntas.
+- Alternativas descartadas: estrella láser; cruces en X; cambiar una escena obligatoria.
+- Afecta a: solo a mí (agrega una línea en SceneRegistry; avisar al grupo)

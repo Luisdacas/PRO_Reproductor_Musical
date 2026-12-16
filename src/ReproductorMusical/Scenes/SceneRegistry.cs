@@ -15,5 +15,6 @@ public static class SceneRegistry
         new PolygonsScene(),   // S5 · AjvDani
         new CurvesScene(),     // S6 · PauloRamos24
         new WireframeScene(),  // S7 · PauloRamos24
+        new LaserColumnsScene(), // S8 · Luisdacas (mejora)
     };
 }
