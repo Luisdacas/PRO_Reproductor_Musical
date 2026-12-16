@@ -66,7 +66,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
 ## Cierre (todos)
 
 - [ ] Revisar los PR de **PauloRamos24** y poder explicar su código (matrices, curvas, proyección).
-- [ ] Prueba completa con un MP3 y un WAV (PLAN §8.1 c).
-- [ ] Capturas de S4 y S5 para el README.
+- [x] Prueba completa con un MP3 y un WAV (PLAN §8.1 c).
+- [x] Capturas de S4 y S5 para el README.
 - [ ] Sección del informe sobre rasterización y recorte (cuando llegue el formato).
 - [ ] Ensayo de la sustentación: explicar un módulo de otro integrante.
