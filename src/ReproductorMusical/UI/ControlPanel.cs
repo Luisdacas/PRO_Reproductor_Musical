@@ -29,11 +29,11 @@ internal sealed class ControlPanel : UserControl
     // ── Visualización ──
     public ComboBox SceneSelector { get; } = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170 };
     public ComboBox PaletteSelector { get; } = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 130 };
-    public ComboBox LineAlgorithmSelector { get; } = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 95 };
-    public TrackBar SensitivityBar { get; } = new() { Minimum = 1, Maximum = 30, Value = 10, TickStyle = TickStyle.None, Width = 100 };
-    public TrackBar ClipBar { get; } = new() { Minimum = 0, Maximum = 40, Value = 0, TickStyle = TickStyle.None, Width = 100 };
+    public ComboBox LineAlgorithmSelector { get; } = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 110 };
+    public TrackBar SensitivityBar { get; } = new() { Minimum = 1, Maximum = 30, Value = 10, TickStyle = TickStyle.None, Width = 90 };
+    public TrackBar ClipBar { get; } = new() { Minimum = 0, Maximum = 40, Value = 0, TickStyle = TickStyle.None, Width = 90 };
     public CheckBox GlowCheck { get; } = new() { Text = "Brillo", AutoSize = true, Checked = true, Padding = new Padding(0, 4, 0, 0) };
-    public TrackBar GlowBar { get; } = new() { Minimum = 0, Maximum = 20, Value = 10, TickStyle = TickStyle.None, Width = 90 };
+    public TrackBar GlowBar { get; } = new() { Minimum = 0, Maximum = 20, Value = 10, TickStyle = TickStyle.None, Width = 80 };
     public CheckBox DemoCheck { get; } = new() { Text = "Modo demo", AutoSize = true, Padding = new Padding(0, 4, 0, 0) };
 
     public bool GlowEnabled => GlowCheck.Checked;
@@ -50,7 +50,8 @@ internal sealed class ControlPanel : UserControl
     public ControlPanel()
     {
         Dock = DockStyle.Bottom;
-        Height = 96;
+        // La altura se ajusta sola: si los controles no caben a lo ancho (ventana angosta o escala de Windows
+        // mayor a 100 %), pasan a otra línea en lugar de quedar cortados.
         BackColor = Color.FromArgb(24, 24, 30);
         ForeColor = Color.Gainsboro;
 
@@ -73,11 +74,20 @@ internal sealed class ControlPanel : UserControl
             GlowCheck, GlowBar, DemoCheck,
         });
 
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1 };
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
-        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+        var layout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Top,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            RowCount = 2,
+            ColumnCount = 1,
+        };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.Controls.Add(playbackRow, 0, 0);
         layout.Controls.Add(visualRow, 0, 1);
+        layout.SizeChanged += (_, _) => Height = layout.Height; // el panel mide lo que ocupan sus filas
         Controls.Add(layout);
 
         foreach (var palette in Palettes.All) PaletteSelector.Items.Add(palette);
@@ -162,8 +172,9 @@ internal sealed class ControlPanel : UserControl
     private static FlowLayoutPanel NewRow() => new()
     {
         Dock = DockStyle.Fill,
-        WrapContents = false,
-        AutoScroll = true,
+        AutoSize = true,
+        AutoSizeMode = AutoSizeMode.GrowAndShrink,
+        WrapContents = true,
         Padding = new Padding(6, 4, 6, 0),
     };
 
@@ -171,6 +182,6 @@ internal sealed class ControlPanel : UserControl
     {
         Text = text,
         AutoSize = true,
-        Padding = new Padding(8, 6, 0, 0),
+        Padding = new Padding(4, 6, 0, 0),
     };
 }
