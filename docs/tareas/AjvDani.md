@@ -60,7 +60,7 @@ y los algoritmos existen como stubs: compilan pero no dibujan.
   *Debe demostrar:* polígonos rellenos con **Flood Fill**, recortados con **Sutherland-Hodgman**, que se transforman con el audio.
   *Hecho cuando:* reacciona a la música y su diseño está anotado en DECISIONES.
 
-- [ ] **9. Rendimiento**
+- [x] **9. Rendimiento**
   Revisar que las 7 escenas corren fluidas (modo demo muestra FPS); optimizar los bucles de rasterización si hace falta.
 
 ## Cierre (todos)
