@@ -132,3 +132,10 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
 - Estado: **no está acordada por el grupo** y se hizo después del congelamiento (D-005). No forma parte de la entrega; para
   llevarla a `main` deben aceptarla los tres (D-006), y habría que actualizar las menciones a `ControlPanel` en AGENTS y PLAN.
 - Afecta a: solo a mí mientras siga en su rama; a todos si se integra
+
+## D-016 · Se integra la interfaz tipo reproductor
+- Fecha: 2026-12-16 · Quién: grupo (acuerdo comunicado por AjvDani) · Área: UI
+- Decisión: la interfaz de D-015 pasa a `main`, aunque es posterior al congelamiento (D-005). Cambia el estado de D-015.
+  La versión anterior queda en el tag `v1.0.1`.
+- Alternativas descartadas: dejarla solo en la rama `mejora/interfaz`.
+- Afecta a: todos
