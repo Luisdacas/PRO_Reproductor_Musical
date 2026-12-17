@@ -14,6 +14,7 @@ internal sealed class FullScreenMode
 
     private FormWindowState _previousState;
     private Rectangle _previousBounds;
+    private bool _previousPanelOpen;
     private Point _lastCursor;
     private double _lastActivity;
     private bool _cursorHidden;
@@ -50,6 +51,7 @@ internal sealed class FullScreenMode
             _panel.Dock = DockStyle.None;
             _panel.BringToFront();
             _bar.BringToFront();
+            _previousPanelOpen = PanelOpen;
             PanelOpen = false;
         }
         else
@@ -64,7 +66,7 @@ internal sealed class FullScreenMode
             // El último del orden se acomoda primero: la barra ocupa todo el ancho y el panel queda encima de ella.
             _panel.SendToBack();
             _bar.SendToBack();
-            PanelOpen = true;
+            PanelOpen = _previousPanelOpen;   // como estaba antes de entrar
             ShowCursor();
         }
         _form.ResumeLayout(true);
