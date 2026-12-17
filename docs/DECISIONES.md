@@ -121,3 +121,21 @@ Aquí se anota **todo lo que se decide**, para que los tres (y sus IAs) lo sepan
 - Decisión: un caleidoscopio simétrico con 8 pétalos de curva Bézier en el centro rodeados por un anillo cerrado de curva B-Spline. Los puntos de control de las curvas oscilan con las bandas de frecuencia (graves, medios, agudos) para que "respiren". La rotación global gira más rápido con los agudos y cada golpe (`BeatPulse`) expande momentáneamente la escala de toda la escena. Las líneas se dibujan usando `canvas.DrawPolyline` con los colores de la paleta activa.
 - Alternativas descartadas: Opción 2 (Ondas armónicas superpuestas); Opción 3 (Túnel espiral de Béziers).
 - Afecta a: solo a mí
+
+## D-015 · Interfaz tipo reproductor musical (versión personal, sin integrar)
+- Fecha: 2026-12-16 · Quién: AjvDani · Área: UI (rama `mejora/interfaz`)
+- Decisión: barra inferior con la canción, controles centrados, progreso y volumen; panel derecho plegable con las pestañas
+  Música (lista de canciones) y Visuales (escena, paleta, efecto, técnico); pantalla completa (F11) con controles que se
+  ocultan solos. El color de acento sale de la paleta. Deslizadores, botón de reproducir, interruptores y muestras de
+  paleta se dibujan con nuestro `Canvas`. Reemplaza a `ControlPanel`.
+- Alternativas descartadas: barra ordenada (A); solo panel lateral (B); solo inmersiva (C).
+- Estado: **no está acordada por el grupo** y se hizo después del congelamiento (D-005). No forma parte de la entrega; para
+  llevarla a `main` deben aceptarla los tres (D-006), y habría que actualizar las menciones a `ControlPanel` en AGENTS y PLAN.
+- Afecta a: solo a mí mientras siga en su rama; a todos si se integra
+
+## D-016 · Se integra la interfaz tipo reproductor
+- Fecha: 2026-12-16 · Quién: grupo (acuerdo comunicado por AjvDani) · Área: UI
+- Decisión: la interfaz de D-015 pasa a `main`, aunque es posterior al congelamiento (D-005). Cambia el estado de D-015.
+  La versión anterior queda en el tag `v1.0.1`.
+- Alternativas descartadas: dejarla solo en la rama `mejora/interfaz`.
+- Afecta a: todos

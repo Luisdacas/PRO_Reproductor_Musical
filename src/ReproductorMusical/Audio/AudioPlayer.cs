@@ -104,6 +104,9 @@ public sealed class AudioPlayer : IDisposable
         Position = TimeSpan.Zero;
     }
 
+    /// <summary>Detiene y descarga el archivo actual (por ejemplo, al quitarlo de la lista).</summary>
+    public void Unload() => Release();
+
     public void Dispose() => Release();
 
     private void CloseOutput()

@@ -57,7 +57,7 @@ SkiaSharp, OpenTK, MonoGame, Unity, Win2D, WPF 3D, cualquier librería de visual
 ReproductorMusical.sln
 src/ReproductorMusical/
 ├── Program.cs
-├── UI/            MainForm (ventana, bucle de render), ControlPanel (botones, sliders, combos)          → E1
+├── UI/            MainForm (ventana, bucle de render), PlaybackBar, SidePanel (lista y ajustes), controles propios → E1
 ├── Audio/         AudioPlayer, SampleTap, AudioAnalyzer, BeatDetector, AudioFrame                        → E1
 ├── Theme/         Palette, Palettes (paletas de color predefinidas)                                      → E1
 ├── Render/        FrameBuffer, Canvas, ColorUtil, Glow                                                    → E2 (Glow: E1)
@@ -211,7 +211,7 @@ La IA lee ese archivo al empezar cada sesión y te dice qué sigue.
 - **Núcleo:** `AudioPlayer` (cargar MP3/WAV, reproducir, pausar, detener, volumen, posición), `SampleTap`,
   `AudioAnalyzer` (ventana de Hann → FFT de NAudio → magnitudes → 32 bandas logarítmicas → suavizado y auto-ganancia),
   `BeatDetector` (energía de graves vs. promedio del último segundo).
-- **Interfaz:** `MainForm` (completar) y `ControlPanel`: abrir archivo, play/pausa/stop, volumen, barra de progreso,
+- **Interfaz:** `MainForm` (completar), `PlaybackBar` y `SidePanel`: abrir archivo, play/pausa/stop, volumen, barra de progreso,
   selector de escena, selector de paleta, sensibilidad, glow sí/no + intensidad, DDA/Bresenham, tamaño del área de recorte, modo demo.
 - **Theme:** `Palette` y 5–6 paletas.
 - **Render:** `Glow` (post-proceso de brillo).
@@ -259,7 +259,7 @@ Esta tabla es la que garantiza que **no falte nada**. Marcar ✅ cuando esté he
 
 | Requisito / algoritmo | Archivo(s) | Resp. | Se demuestra en | Estado |
 |---|---|---|---|---|
-| Cargar MP3/WAV, play, pausa, stop, volumen | `Audio/AudioPlayer.cs`, `UI/ControlPanel.cs` | E1 | Barra de controles | ✅ |
+| Cargar MP3/WAV, play, pausa, stop, volumen | `Audio/AudioPlayer.cs`, `UI/PlaybackBar.cs` | E1 | Barra de controles | ✅ |
 | Amplitud (RMS) | `Audio/AudioAnalyzer.cs` | E1 | Todas las escenas | ✅ |
 | FFT y bandas de frecuencia | `Audio/AudioAnalyzer.cs` | E1 | S2, S7 | ✅ |
 | Forma de onda | `Scenes/WaveformScene.cs` | E1 | S1 | ✅ |
@@ -280,7 +280,7 @@ Esta tabla es la que garantiza que **no falte nada**. Marcar ✅ cuando esté he
 | Wireframe 3D | `Geometry/Mesh.cs`, `Scenes/WireframeScene.cs` | E3 | S7 | ✅ |
 | Tamaño, posición, orientación y color según el audio | Todas las escenas | Todos | Todas | ✅ |
 | Recorte del área de visualización | `Render/Clipping/ClipRect.cs` + slider en la UI | E2/E1 | Slider "área de recorte" + modo demo | ✅ |
-| Personalización (efectos y colores) | `UI/ControlPanel.cs`, `Theme/Palettes.cs` | E1 | Selectores de escena y paleta | ✅ |
+| Personalización (efectos y colores) | `UI/VisualSettings.cs`, `Theme/Palettes.cs` | E1 | Selectores de escena y paleta | ✅ |
 | Brillo (glow) | `Render/Glow.cs` | E1 | Interruptor de glow | ✅ |
 
 **Modo demo** (para la sustentación): muestra el borde del área de recorte, el nombre de la escena, sus algoritmos

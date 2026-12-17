@@ -134,8 +134,8 @@ en el grupo de chat**. Cuando lo hayan decidido, anótalo en `DECISIONES.md` y r
 
 ```
 src/ReproductorMusical/
-  UI/        MainForm (bucle de render), ControlPanel                          → E1
-  Audio/     AudioPlayer, SampleTap, AudioAnalyzer, BeatDetector, AudioFrame   → E1
+  UI/        MainForm (bucle de render), PlaybackBar, SidePanel, controles propios → E1
+  Audio/     AudioPlayer, Playlist, PlaybackController, SampleTap, AudioAnalyzer, BeatDetector, AudioFrame   → E1
   Theme/     Palette, Palettes                                                  → E1
   Render/    FrameBuffer, Canvas, ColorUtil → E2 · Glow → E1
   Render/Raster/    LineDDA, LineBresenham, CircleMidpoint, EllipseMidpoint, FloodFill → E2

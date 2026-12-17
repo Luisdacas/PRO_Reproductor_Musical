@@ -66,7 +66,11 @@ public sealed class FrameBuffer
             throw new ArgumentException("El Bitmap debe tener el mismo tamaño que el FrameBuffer.", nameof(bitmap));
 
         var rect = new Rectangle(0, 0, Width, Height);
-        BitmapData data = bitmap.LockBits(rect, ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
+        // Con alfa premultiplicado (PArgb) los bytes son los mismos, porque nuestros píxeles son siempre opacos,
+        // y Windows muestra la imagen más rápido.
+        PixelFormat format = bitmap.PixelFormat == PixelFormat.Format32bppPArgb
+            ? PixelFormat.Format32bppPArgb : PixelFormat.Format32bppArgb;
+        BitmapData data = bitmap.LockBits(rect, ImageLockMode.WriteOnly, format);
         try
         {
             long rowBytes = Width * 4L;
