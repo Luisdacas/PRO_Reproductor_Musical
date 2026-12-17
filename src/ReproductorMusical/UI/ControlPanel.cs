@@ -87,7 +87,13 @@ internal sealed class ControlPanel : UserControl
         layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         layout.Controls.Add(playbackRow, 0, 0);
         layout.Controls.Add(visualRow, 0, 1);
-        layout.SizeChanged += (_, _) => Height = layout.Height; // el panel mide lo que ocupan sus filas
+        // El panel mide lo que ocupan sus filas. El cambio se aplaza con BeginInvoke porque este evento llega mientras
+        // la ventana todavía está acomodando sus controles: cambiar la altura en ese momento deja el panel mal colocado.
+        layout.SizeChanged += (_, _) =>
+        {
+            if (IsHandleCreated) BeginInvoke(() => Height = layout.Height);
+            else Height = layout.Height; // la ventana aún no se muestra: no hay nada que aplazar
+        };
         Controls.Add(layout);
 
         foreach (var palette in Palettes.All) PaletteSelector.Items.Add(palette);
